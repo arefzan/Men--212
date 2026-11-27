@@ -123,6 +123,8 @@ footer{margin-top:56px;background:#17204b;color:#f5f2ea}
 footer .wrap{padding-block:44px calc(48px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 footer img{width:84px;filter:invert(1)}
 footer p{margin:0;font-size:13.5px;opacity:.72}
+footer .visit{font-size:12px;opacity:.6;margin-top:6px}
+footer .visit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .num{font-variant-numeric:tabular-nums;user-select:all;letter-spacing:.06em;font-size:18px;font-weight:400;color:#e2bf88}
 .admin-link{color:inherit;opacity:.45;font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-top:10px}
 
@@ -225,7 +227,7 @@ function shell(){
   '<section class="wrap doors" id="carta"><h2>Nuestra carta</h2><p>¿Qué te provoca hoy?</p><div class="door-row" id="doors"></div></section>'+
   '<div class="bar"><div class="wrap"><div class="seg-row" id="segrow"></div><div id="subrow"></div></div></div>'+
   '<main class="wrap" id="content"></main>'+
-  '<footer><div class="wrap">'+(IMG.logo?'<img src="'+IMG.logo+'" alt="">':'')+'<span class="caps" style="opacity:.7">Reservaciones y eventos</span><span class="num">'+esc(waPretty())+'</span><p>@'+esc(D.ig)+'</p><p>'+esc(D.note)+'</p><button class="admin-link" id="adm" hidden>Panel de administración</button></div></footer><div id="panel"></div>';
+  '<footer><div class="wrap">'+(IMG.logo?'<img src="'+IMG.logo+'" alt="">':'')+'<span class="caps" style="opacity:.7">Reservaciones y eventos</span><span class="num">'+esc(waPretty())+'</span><p>@'+esc(D.ig)+'</p><p>'+esc(D.note)+'</p><p class="visit">9:00 am a 12:00 am · Av. Principal de Lechería · <a href="'+MAPS+'" target="_blank" rel="noopener">Cómo llegar</a></p><button class="admin-link" id="adm" hidden>Panel de administración</button></div></footer><div id="panel"></div>';
   $("#res").href=waLink("Hola 212, quiero hacer una reservación.\nFecha:\nHora:\nPersonas:\nNombre:");
   $("#igl").href="https://instagram.com/"+encodeURIComponent(D.ig);
   if(canEdit)$("#adm").hidden=false;
@@ -303,11 +305,12 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h===
 const SB_URL="https://citiogjptygknzmmdhxv.supabase.co";
 const SB_KEY="sb_publishable_MJDUnD8UNhheEWoM74wEgQ_DhthKd9z";
 let sb=null,session=null,statsHtml="Cargando visitas…",upKey=null;
+const MAPS="https://www.google.com/maps/dir//58R6%2BCC2,+Lecher%C3%ADa+6016,+Anzo%C3%A1tegui/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8c2d7353996d4c2d:0xa22a359fef3f9d24";
 const OLD_URL="https://menu212lecheria.vercel.app";
 const OLD_QR=OLD_URL+"/?o=qr";
 const cleanUrl=u=>{u=String(u||"").trim().replace(/\/+$/,"");if(!u)return "";if(!/^https?:\/\//i.test(u))u="https://"+u;return u.toLowerCase()};
 const siteUrl=d=>cleanUrl(d&&d.siteUrl)||OLD_URL;
-const ORIGEN=(new URLSearchParams(location.search).get("o")==="qr")?"qr":"link";
+const ORIGEN=({qr:"qr",wa:"wa"})[new URLSearchParams(location.search).get("o")]||"link";
 if(location.search){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 const FOTOS=[["mesa","Portada"],["logo","Logo"],["plato","Comida"],["sushi","Sushi"],["bar","Bebidas"],["cafe","Postres y café"]];
 let canEdit=false,E=null,dirty=false,saving=false,delArm=null;
@@ -322,7 +325,7 @@ function drawPanel(status,cls){
   const open=new Set([...document.querySelectorAll("details.sec[open]")].map(d=>d.dataset.s));
   const y=$(".panel")?.scrollTop||0;
   let h='<div class="panel" role="dialog" aria-label="Panel"><div class="p-head"><div class="wrap"><h2>Panel 212</h2><button class="sm" id="p-close">Cerrar</button><button class="sm" id="p-out">Salir</button><button class="save" id="p-save"'+(dirty&&!saving?'':' disabled')+'>'+(saving?'Publicando…':'Guardar y publicar')+'</button><div class="status '+(cls||"")+'">'+esc(status||(dirty?"Tienes cambios sin publicar.":"Edita precios, nombres y descripciones. Los clientes ven los cambios al publicar."))+'</div></div></div><div class="wrap p-body">';
-  {const su=siteUrl(E);h+='<div class="card"><h3>QR y link para clientes</h3><label class="field">Dirección del menú (tu dominio)<input id="e-site" value="'+esc(E.siteUrl||"")+'" placeholder="menu.212lecheria.com.ve" inputmode="url" autocapitalize="off"></label><p class="status">Los QR que ya imprimiste llevan a esta dirección automáticamente. Si la cambias, guarda y publica.</p><div class="qrbox"><img id="qrc" alt="QR del menú"><div class="acts"><span class="status">QR de '+esc(su.replace(/^https?:\/\//,""))+'. Descárgalo para tus próximas impresiones.</span><button class="save" id="qr-dl">Descargar QR</button>'+(su!==OLD_URL?'<button class="sm" id="qr-old">Descargar QR viejo (el ya impreso)</button>':'')+'<span class="status">Link para enviar por WhatsApp o Instagram:</span><code>'+esc(su)+'</code><button class="sm" id="qr-cp">Copiar link</button></div></div></div>'}
+  {const su=siteUrl(E);h+='<div class="card"><h3>QR y link para clientes</h3><label class="field">Dirección del menú (tu dominio)<input id="e-site" value="'+esc(E.siteUrl||"")+'" placeholder="menu.212lecheria.com.ve" inputmode="url" autocapitalize="off"></label><p class="status">Los QR que ya imprimiste llevan a esta dirección automáticamente. Si la cambias, guarda y publica.</p><div class="qrbox"><img id="qrc" alt="QR del menú"><div class="acts"><span class="status">QR de '+esc(su.replace(/^https?:\/\//,""))+'. Descárgalo para tus próximas impresiones.</span><button class="save" id="qr-dl">Descargar QR</button>'+(su!==OLD_URL?'<button class="sm" id="qr-old">Descargar QR viejo (el ya impreso)</button>':'')+'<span class="status">Link para WhatsApp (cuenta como WhatsApp en las visitas):</span><code>'+esc(su+'/?o=wa')+'</code><button class="sm" id="qr-wa">Copiar link de WhatsApp</button><span class="status">Link normal (Instagram y otros):</span><code>'+esc(su)+'</code><button class="sm" id="qr-cp">Copiar link</button></div></div></div>'}
   {const n=E.sections.reduce((a,x)=>a+x.cats.reduce((b,c)=>b+c.items.filter(i=>i.top).length,0),0);const old=E.topDate&&(Date.now()-new Date(E.topDate))>7*864e5;
    h+='<div class="card"><h3>Más vendidos de la semana</h3><p class="status">'+(n?n+' platos marcados'+(E.topDate?' · actualizado el '+E.topDate.split('-').reverse().join('/'):''):'Ningún plato marcado. Toca ☆ Más vendido en los platos que más vendiste esta semana.')+'</p>'+(old?'<p class="status err">Ya pasó una semana. Revisa la caja y actualiza los más vendidos.</p>':'')+'</div>'}
   h+='<div class="card" id="stats">'+statsHtml+'</div>';
@@ -375,10 +378,11 @@ document.addEventListener("click",async e=>{
   canEdit=true;const a=$("#adm");if(a)a.hidden=false;openPanel();
 });
 document.addEventListener("click",async e=>{
-  if(!E)return;const t=e.target.closest("#p-close,#p-out,#qr-dl,#qr-old,#qr-cp,#p-save,[data-act]");if(!t)return;
+  if(!E)return;const t=e.target.closest("#p-close,#p-out,#qr-dl,#qr-old,#qr-wa,#qr-cp,#p-save,[data-act]");if(!t)return;
   if(t.id==="p-close"){closePanel();return}
   if(t.id==="qr-dl"){downloadQR();return}
   if(t.id==="qr-old"){downloadQR(true);return}
+  if(t.id==="qr-wa"){const u=siteUrl(E)+"/?o=wa";try{await navigator.clipboard.writeText(u);t.textContent="Copiado"}catch(_){t.textContent=u}return}
   if(t.id==="qr-cp"){const u=siteUrl(E);try{await navigator.clipboard.writeText(u);t.textContent="Copiado"}catch(_){t.textContent=u}return}
   if(t.id==="p-out"){await sb.auth.signOut();session=null;canEdit=false;const a=$("#adm");if(a)a.hidden=true;closePanel();return}
   if(t.id==="p-save"){publish();return}
@@ -474,7 +478,7 @@ async function logVisit(){
   try{if(sessionStorage.getItem("visita212"))return;sessionStorage.setItem("visita212","1")}catch(e){}
   const ua=navigator.userAgent,ref=(document.referrer||"").toLowerCase();
   const tipo=/iPhone|iPad|iPod/i.test(ua)?"iphone":/Android/i.test(ua)?"android":/Mobi/i.test(ua)?"movil":"escritorio";
-  let src=ORIGEN==="qr"?"qr":
+  let src=ORIGEN==="qr"?"qr":ORIGEN==="wa"?"whatsapp":
     (/Instagram/i.test(ua)||ref.includes("instagram."))?"instagram":
     (/FBAN|FBAV|FB_IAB/i.test(ua)||ref.includes("facebook."))?"facebook":
     (/WhatsApp/i.test(ua)||ref.includes("whatsapp."))?"whatsapp":
@@ -491,7 +495,7 @@ shell();render();jumpEsp();
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   try{
     const {data}=await sb.from("menu_state").select("data").eq("id",1).maybeSingle();
-    if(data&&data.data&&data.data.siteUrl){const to=cleanUrl(data.data.siteUrl);try{const h=new URL(to).host;if(h&&h!==location.host&&/\.vercel\.app$/.test(location.hostname)){location.replace(to+(ORIGEN==="qr"?"/?o=qr":"/")+location.hash);return}}catch(e){}}
+    if(data&&data.data&&data.data.siteUrl){const to=cleanUrl(data.data.siteUrl);try{const h=new URL(to).host;if(h&&h!==location.host&&/\.vercel\.app$/.test(location.hostname)){location.replace(to+(ORIGEN!=="link"?"/?o="+ORIGEN:"/")+location.hash);return}}catch(e){}}
     if(data&&data.data&&data.data.sections&&data.data.sections.length){D=data.data;seedEsp(D);D.sections.forEach(x=>x.cats.forEach(c=>{if(c.note==="Elige 2 con tu plato o corte.")c.note="Elige 1 con tu plato o corte."}));shell();render();jumpEsp()}
   }catch(e){}
   try{await logVisit()}catch(e){}
