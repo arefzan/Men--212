@@ -131,24 +131,34 @@ footer .visit a{color:inherit;text-decoration:underline;text-underline-offset:3p
 
 /* Opinión privada */
 .op{margin-top:56px;border-top:1px solid var(--rule)}
-.op .wrap{padding-block:40px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:520px}
-.op h2{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.15}
+.op .wrap{padding-block:36px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:520px}
+.op h2{margin:0;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.15}
 .op p{margin:0;color:var(--soft);font-size:14.5px}
-.stars{display:flex;gap:6px;margin:8px 0 4px}
-.stars button{font-size:38px;line-height:1;color:var(--rule);padding:2px 4px;transition:transform .12s,color .12s}
+.op .open{margin-top:6px;border:1px solid var(--bronze);color:var(--bronze);border-radius:999px;padding:12px 26px;font-size:15px;font-weight:500}
+.op .open:hover{background:var(--bronze);color:#fff}
+.opm{position:fixed;inset:0;z-index:70;background:rgba(10,14,35,.55);display:flex;align-items:flex-end;justify-content:center;overflow:auto}
+.opm[hidden]{display:none}
+.opm .sheet{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+@media (min-width:600px){.opm{align-items:center}.opm .sheet{border-radius:20px}}
+.opm h3{margin:0;font-family:var(--serif);font-weight:600;font-size:26px}
+.opm .x{position:absolute;right:14px;top:10px;font-size:26px;color:var(--soft);padding:6px 10px;line-height:1}
+.opm .sheet{position:relative}
+.opm .q{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:8px 0}
+.opm .q b{font-weight:500;font-size:16px}
+.stars{display:flex;gap:2px}
+.stars button{font-size:32px;line-height:1;color:var(--rule);padding:2px 3px;transition:transform .12s,color .12s}
 .stars button.on{color:var(--bronze)}
 .stars button:active{transform:scale(1.15)}
-.op #opmore{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:6px}
-.op textarea,.op input{width:100%;background:var(--chip);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;font-size:15px;min-width:0}
-.op textarea{min-height:92px;resize:vertical}
-.op .op-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:460px){.op .op-row{grid-template-columns:1fr}}
-.op .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.op .send{background:var(--navy);color:var(--on-navy);border-radius:10px;padding:13px 18px;font-weight:500;font-size:15px}
-.op .send:disabled{opacity:.5}
-.op .msg{font-size:13.5px;color:#c0503e;min-height:1em;text-align:center}
-.op .gracias{padding:18px 0 6px}
-.op .gracias b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:6px}
+.opm textarea,.opm input{width:100%;background:var(--chip);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;font-size:15px;min-width:0}
+.opm textarea{min-height:96px;resize:vertical}
+.opm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.opm .send{background:var(--navy);color:var(--on-navy);border-radius:10px;padding:14px 18px;font-weight:500;font-size:15.5px}
+.opm .send:disabled{opacity:.5}
+.opm .msg{font-size:13.5px;color:#c0503e;min-height:1em;text-align:center;margin:0}
+.opm .note{font-size:13px;color:var(--soft);text-align:center;margin:0}
+.opm .gracias{padding:26px 0 8px;text-align:center}
+.opm .gracias b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:6px}
+.opm .gracias p{margin:0 0 14px;color:var(--soft)}
 
 /* Panel */
 .panel{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
@@ -242,10 +252,13 @@ let cur=D.sections[0].id,q="",searching=false;
 const hashSec=()=>{const h=location.hash.slice(1);return D.sections.some(s=>s.id===h)?h:null};
 if(hashSec())cur=hashSec();
 
-const OPINION='<section class="op" id="opinion"><div class="wrap"><span class="caps" style="color:var(--faint)">Tu opinión</span><h2>¿Cómo estuvo tu experiencia?</h2><p>Cuéntanos y así mejoramos. Solo la ve nuestro equipo.</p>'+
-  '<div id="opform" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"><div class="stars" role="radiogroup" aria-label="Calificación">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="false" data-star="'+n+'" aria-label="'+n+(n===1?' estrella':' estrellas')+'">★</button>').join("")+'</div>'+
-  '<div id="opmore" hidden><textarea id="op-c" maxlength="1000" placeholder="¿Qué podemos mejorar? (opcional)"></textarea><div class="op-row"><input id="op-n" maxlength="60" placeholder="Tu nombre (opcional)" autocomplete="name"><input id="op-t" maxlength="60" inputmode="tel" placeholder="Tu WhatsApp, si quieres respuesta" autocomplete="tel"></div><input class="hp" id="op-w" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="send" id="op-send">Enviar</button><p class="msg" id="op-s" role="status"></p></div></div>'+
-  '<div class="gracias" id="opdone" hidden><b>¡Gracias!</b><p>Tu opinión nos ayuda a mejorar. Te esperamos pronto.</p></div></div></section>';
+const OPQ=[["servicio","Servicio"],["comida","Comida"],["ambiente","Ambiente"]];
+const OPINION='<section class="op" id="opinion"><div class="wrap"><h2>¿Qué tal tu experiencia?</h2><p>Tu opinión nos ayuda a mejorar.</p><button type="button" class="open" id="op-open">Déjanos tu opinión</button></div>'+
+  '<div class="opm" id="opm" hidden role="dialog" aria-modal="true" aria-label="Tu opinión"><div class="sheet"><button type="button" class="x" id="op-x" aria-label="Cerrar">×</button>'+
+  '<div id="opform" style="display:flex;flex-direction:column;gap:12px"><h3>¿Qué tal tu experiencia?</h3><p class="note" style="text-align:left">Solo la ve nuestro equipo. No se publica.</p>'+
+  OPQ.map(([k,l])=>'<div class="q"><b>'+l+'</b><div class="stars" role="radiogroup" aria-label="'+l+'">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="false" data-k="'+k+'" data-n="'+n+'" aria-label="'+l+' '+n+(n===1?' estrella':' estrellas')+'">★</button>').join("")+'</div></div>').join("")+
+  '<textarea id="op-c" maxlength="1000" placeholder="Observaciones: cuéntanos qué te gustó o qué podemos mejorar (opcional)"></textarea><input id="op-n" maxlength="60" placeholder="Tu nombre (opcional)" autocomplete="name"><input class="hp" id="op-w" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="send" id="op-send">Enviar opinión</button><p class="msg" id="op-s" role="status"></p></div>'+
+  '<div class="gracias" id="opdone" hidden><b>¡Gracias!</b><p>Tu opinión nos ayuda a mejorar. Te esperamos pronto.</p><button type="button" class="open" id="op-ok">Cerrar</button></div></div></div></section>';
 function shell(){
   $("#app").innerHTML=
   '<header>'+(IMG.mesa||IMG.plato?'<div class="ph"'+bg(IMG.mesa?'mesa':'plato')+'></div>':'')+'<div class="wrap"><div class="top">'+(IMG.logo?'<img class="logo" src="'+IMG.logo+'" alt="212 Lounge &amp; Restaurant">':'<div style="font-size:72px">212</div>')+'<span class="place">Lechería · Anzoátegui</span></div>'+
@@ -324,7 +337,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;const pos=e.target.selectionStart;render();const i=$("#q");if(i){i.focus({preventScroll:true});try{i.setSelectionRange(pos,pos)}catch(_){}}}});
 window.addEventListener("scroll",()=>{cancelAnimationFrame(spy.r);spy.r=requestAnimationFrame(spy)},{passive:true});
-function jumpEsp(){if(location.hash==="#opinion"){setTimeout(()=>{const el=document.getElementById("opinion");if(el)el.scrollIntoView({block:"center"})},120);return}if(location.hash!=="#especiales")return;const si=D.sections.findIndex(x=>x.cats.some(c=>c.k==="esp212"));if(si<0)return;const ci=D.sections[si].cats.findIndex(c=>c.k==="esp212");if(cur!==D.sections[si].id){cur=D.sections[si].id;searching=false;render()}setTimeout(()=>{const el=document.getElementById(catId(si,ci));if(el)el.scrollIntoView({behavior:"auto"})},60)}
+function jumpEsp(){if(location.hash==="#opinion"){setTimeout(()=>{const m=$("#opm");if(m&&m.hidden)opOpen()},120);return}if(location.hash!=="#especiales")return;const si=D.sections.findIndex(x=>x.cats.some(c=>c.k==="esp212"));if(si<0)return;const ci=D.sections[si].cats.findIndex(c=>c.k==="esp212");if(cur!==D.sections[si].id){cur=D.sections[si].id;searching=false;render()}setTimeout(()=>{const el=document.getElementById(catId(si,ci));if(el)el.scrollIntoView({behavior:"auto"})},60)}
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="panel"){openPanel();return}if(h==="especiales"||h==="opinion"){jumpEsp();return}const s=hashSec();if(s&&s!==cur){cur=s;searching=false;render()}});
 
 /* ---------- Panel (solo para ti) ---------- */
@@ -517,23 +530,29 @@ async function logVisit(){
 
 /* ---------- Opinión privada del cliente ---------- */
 const RES_URL="https://pabpdemonvuskzfmbfgw.supabase.co/functions/v1/resena";
-let opStar=0;
+const opV={};
 function opDev(){try{let id=localStorage.getItem("dev212")||"";if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("dev212",id)}return id}catch(e){return ""}}
+function opOpen(){const m=$("#opm");if(!m)return;m.hidden=false;document.body.style.overflow="hidden";if(location.hash!=="#opinion")try{history.replaceState(null,"",location.pathname+location.search+"#opinion")}catch(e){}}
+function opClose(){const m=$("#opm");if(!m)return;m.hidden=true;if(!$("#panel").innerHTML)document.body.style.overflow="";if(location.hash==="#opinion")try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 document.addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest("#opinion .stars button");
-  if(b){opStar=+b.dataset.star;document.querySelectorAll("#opinion .stars button").forEach(x=>{const on=+x.dataset.star<=opStar;x.classList.toggle("on",on);x.setAttribute("aria-checked",+x.dataset.star===opStar?"true":"false")});const m=$("#opmore");if(m)m.hidden=false;return}
-  if(e.target&&e.target.id==="op-send")sendOp();
+  const t=e.target;if(!t||!t.closest)return;
+  const b=t.closest("#opm .stars button");
+  if(b){const k=b.dataset.k,n=+b.dataset.n;opV[k]=n;document.querySelectorAll('#opm .stars button[data-k="'+k+'"]').forEach(x=>{x.classList.toggle("on",+x.dataset.n<=n);x.setAttribute("aria-checked",+x.dataset.n===n?"true":"false")});return}
+  if(t.closest("#op-open"))return opOpen();
+  if(t.closest("#op-x")||t.closest("#op-ok"))return opClose();
+  if(t.id==="opm")return opClose();
+  if(t.closest("#op-send"))sendOp();
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#opm")&&!$("#opm").hidden)opClose()});
 async function sendOp(){
-  const btn=$("#op-send"),msg=$("#op-s");if(!opStar){if(msg)msg.textContent="Elige de 1 a 5 estrellas.";return}
+  const btn=$("#op-send"),msg=$("#op-s");if(!(opV.servicio||opV.comida||opV.ambiente)){msg.textContent="Califica al menos una: servicio, comida o ambiente.";return}
   btn.disabled=true;btn.textContent="Enviando…";msg.textContent="";
   try{
-    const r=await fetch(RES_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({estrellas:opStar,comentario:$("#op-c").value,nombre:$("#op-n").value,contacto:$("#op-t").value,web:$("#op-w").value,dev:opDev(),origen:ORIGEN})});
+    const r=await fetch(RES_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({servicio:opV.servicio,comida:opV.comida,ambiente:opV.ambiente,comentario:$("#op-c").value,nombre:$("#op-n").value,web:$("#op-w").value,dev:opDev(),origen:ORIGEN})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok&&r.status!==429)throw new Error(j.error||"x");
-    if(r.status===429){msg.textContent=j.error||"Ya recibimos tu opinión. ¡Gracias!"}
-    $("#opform").hidden=true;$("#opdone").hidden=false;
-  }catch(err){btn.disabled=false;btn.textContent="Enviar";msg.textContent="No se pudo enviar. Revisa tu conexión e intenta de nuevo."}
+    $("#opform").hidden=true;$("#opform").style.display="none";$("#opdone").hidden=false;
+  }catch(err){btn.disabled=false;btn.textContent="Enviar opinión";msg.textContent="No se pudo enviar. Revisa tu conexión e intenta de nuevo."}
 }
 
 shell();render();jumpEsp();
