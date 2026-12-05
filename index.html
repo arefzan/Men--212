@@ -145,7 +145,7 @@ footer .visit a{color:inherit;text-decoration:underline;text-underline-offset:3p
 .opm .sheet{position:relative}
 .opm .q{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:8px 0}
 .opm .q b{font-weight:500;font-size:16px}
-.guia{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.04em;color:var(--muted,#8a8a8a)}.guia i{flex:1;height:1px;background:var(--rule)}
+.guia{display:flex;justify-content:space-between;width:176px;margin:4px 0 -6px auto;font-size:10px;letter-spacing:.04em;color:var(--muted,#8a8a8a)}
 .stars{display:flex;gap:2px}
 .stars button{font-size:32px;line-height:1;color:var(--rule);padding:2px 3px;transition:transform .12s,color .12s}
 .stars button.on{color:var(--bronze)}
@@ -257,9 +257,9 @@ const OPQ=[["servicio","Servicio"],["comida","Comida"],["ambiente","Ambiente"]];
 const OPINION='<section class="op" id="opinion"><div class="wrap"><h2>¿Qué tal tu experiencia?</h2><p>Tu opinión nos ayuda a mejorar.</p><button type="button" class="open" id="op-open">Déjanos tu opinión</button></div>'+
   '<div class="opm" id="opm" hidden role="dialog" aria-modal="true" aria-label="Tu opinión"><div class="sheet"><button type="button" class="x" id="op-x" aria-label="Cerrar">×</button>'+
   '<div id="opform" style="display:flex;flex-direction:column;gap:12px"><h3>¿Qué tal tu experiencia?</h3><p class="note" style="text-align:left">Solo la ve nuestro equipo.</p>'+
-  '<div class="guia"><span>1 · Malo</span><i></i><span>5 · Excelente</span></div>'+
+  '<div class="guia"><span>Malo</span><span>Excelente</span></div>'+
   OPQ.map(([k,l])=>'<div class="q"><b>'+l+'</b><div class="stars" role="radiogroup" aria-label="'+l+'">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="false" data-k="'+k+'" data-n="'+n+'" aria-label="'+l+' '+n+(n===1?' estrella':' estrellas')+'">★</button>').join("")+'</div></div>').join("")+
-  '<textarea id="op-c" maxlength="1000" placeholder="Observaciones: cuéntanos qué te gustó o qué podemos mejorar (opcional)"></textarea><input id="op-n" maxlength="60" placeholder="Tu nombre (opcional)" autocomplete="name"><input class="hp" id="op-w" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="send" id="op-send">Enviar opinión</button><p class="msg" id="op-s" role="status"></p></div>'+
+  '<textarea id="op-c" maxlength="1000" placeholder="Observaciones: cuéntanos qué te gustó o qué podemos mejorar (opcional)"></textarea><input id="op-a" maxlength="60" placeholder="¿Quién te atendió? (opcional)"><input id="op-n" maxlength="60" placeholder="Tu nombre (opcional)" autocomplete="name"><input class="hp" id="op-w" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="send" id="op-send">Enviar opinión</button><p class="msg" id="op-s" role="status"></p></div>'+
   '<div class="gracias" id="opdone" hidden><b>¡Gracias!</b><p>Tu opinión nos ayuda a mejorar. Te esperamos pronto.</p><button type="button" class="open" id="op-ok">Cerrar</button></div></div></div></section>';
 function shell(){
   $("#app").innerHTML=
@@ -550,7 +550,7 @@ async function sendOp(){
   const btn=$("#op-send"),msg=$("#op-s");if(!(opV.servicio||opV.comida||opV.ambiente)){msg.textContent="Califica al menos una: servicio, comida o ambiente.";return}
   btn.disabled=true;btn.textContent="Enviando…";msg.textContent="";
   try{
-    const r=await fetch(RES_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({servicio:opV.servicio,comida:opV.comida,ambiente:opV.ambiente,comentario:$("#op-c").value,nombre:$("#op-n").value,web:$("#op-w").value,dev:opDev(),origen:ORIGEN})});
+    const r=await fetch(RES_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({servicio:opV.servicio,comida:opV.comida,ambiente:opV.ambiente,comentario:$("#op-c").value,nombre:$("#op-n").value,atendido:$("#op-a").value,web:$("#op-w").value,dev:opDev(),origen:ORIGEN})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok&&r.status!==429)throw new Error(j.error||"x");
     $("#opform").hidden=true;$("#opform").style.display="none";$("#opdone").hidden=false;
