@@ -542,6 +542,7 @@ async function logVisit(){
     (/FBAN|FBAV|FB_IAB/i.test(ua)||ref.includes("facebook."))?"facebook":
     (/WhatsApp/i.test(ua)||ref.includes("whatsapp."))?"whatsapp":
     ref.includes("google.")?"google":"link";
+  try{fetch("https://pabpdemonvuskzfmbfgw.supabase.co/functions/v1/visita",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device:tipo+"|"+id,source:src}),keepalive:true}).catch(()=>{})}catch(e){}
   const r=await sb.from("visits").insert({device:tipo+"|"+id,source:src});
   if(r.error)await sb.from("visits").insert({device:tipo+"|"+id});
 }

@@ -98,6 +98,7 @@ else{
     let id=localStorage.getItem("dev212")||"";if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("dev212",id)}
     const ua=navigator.userAgent,t=/iPhone|iPad|iPod/i.test(ua)?"iphone":/Android/i.test(ua)?"android":/Mobi/i.test(ua)?"movil":"escritorio";
     const post=b=>fetch(SBU+"/rest/v1/visits",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(b)});
+    try{fetch("https://pabpdemonvuskzfmbfgw.supabase.co/functions/v1/visita",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device:t+"|"+id,source:"navidad"}),keepalive:true}).catch(()=>{})}catch(e){}
     const r=await post({device:t+"|"+id,source:"navidad"});
     if(!r.ok)await post({device:"navidad|"+id});
   }catch(e){}})();
