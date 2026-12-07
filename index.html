@@ -271,7 +271,7 @@ const OPINION='<section class="op" id="opinion"><div class="wrap"><h2>¿Qué tal
 const NAV_FIN="2027-01-01";
 const NAV_PREV=location.search.includes("vistaprevia");
 const NAV_ACTIVO=true; /* false = oculta la tarjeta del menú navideño */
-const navOn=()=>(NAV_ACTIVO||NAV_PREV)&&new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"})<NAV_FIN;
+const navOn=()=>(NAV_ACTIVO||NAV_PREV)&&!(D&&D.navidad_off)&&new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"})<NAV_FIN;
 const NAV_BAN=()=>navOn()?'<section class="wrap"><a class="nvb" href="/navidad" id="nv-open"><span class="k">24 y 31 de diciembre</span><b>Menú Navideño</b><small>Navidad y Fin de Año · Cupos limitados</small><span class="go">Ver menú navideño →</span></a></section>':'';
 function shell(){
   $("#app").innerHTML=
@@ -382,6 +382,7 @@ function drawPanel(status,cls){
   {const su=siteUrl(E);h+='<div class="card"><h3>QR y link para clientes</h3><label class="field">Dirección del menú (tu dominio)<input id="e-site" value="'+esc(E.siteUrl||"")+'" placeholder="menu.212lecheria.com.ve" inputmode="url" autocapitalize="off"></label><p class="status">Los QR que ya imprimiste llevan a esta dirección automáticamente. Si la cambias, guarda y publica.</p><div class="qrbox"><img id="qrc" alt="QR del menú"><div class="acts"><span class="status">QR de '+esc(su.replace(/^https?:\/\//,""))+'. Descárgalo para tus próximas impresiones.</span><button class="save" id="qr-dl">Descargar QR</button>'+(su!==OLD_URL?'<button class="sm" id="qr-old">Descargar QR viejo (el ya impreso)</button>':'')+'<span class="status">Link para WhatsApp (cuenta como WhatsApp en las visitas):</span><code>'+esc(su+'/?o=wa')+'</code><button class="sm" id="qr-wa">Copiar link de WhatsApp</button><span class="status">Link normal (Instagram y otros):</span><code>'+esc(su)+'</code><button class="sm" id="qr-cp">Copiar link</button></div></div></div>'}
   {const n=E.sections.reduce((a,x)=>a+x.cats.reduce((b,c)=>b+c.items.filter(i=>i.top).length,0),0);const old=E.topDate&&(Date.now()-new Date(E.topDate))>7*864e5;
    h+='<div class="card"><h3>Más vendidos de la semana</h3><p class="status">'+(n?n+' platos marcados'+(E.topDate?' · actualizado el '+E.topDate.split('-').reverse().join('/'):''):'Ningún plato marcado. Toca ☆ Más vendido en los platos que más vendiste esta semana.')+'</p>'+(old?'<p class="status err">Ya pasó una semana. Revisa la caja y actualiza los más vendidos.</p>':'')+'</div>'}
+  {const off=!!E.navidad_off,su=siteUrl(E);h+='<div class="card"><h3>Menú Navideño</h3><p class="status">'+(off?'Apagado: la tarjeta ya no sale en el menú y el link muestra que el menú terminó.':'Encendido: aparece la tarjeta en el menú y el link funciona. Se apaga solo el 1 de enero.')+'</p><p class="status">Link para enviar: <b>'+esc(su.replace(/^https?:\/\//,''))+'/navidad</b></p><button class="sm" data-act="navtog">'+(off?'Volver a encender el menú navideño':'Apagar el menú navideño')+'</button><p class="status">Después de tocar el botón, pulsa "Guardar y publicar".</p></div>'}
   h+='<div class="card" id="stats">'+statsHtml+'</div>';
   h+='<div class="card"><h3>Fotos</h3><div class="fotos">'+FOTOS.map(([k,l])=>{const u=(E.photos&&E.photos[k])||BASE[k]||'';return '<div class="foto"><div class="th'+(k==='logo'?' lg':'')+'"'+(u?' style="background-image:url('+u+')"':'')+'></div><span>'+l+'</span><label class="sm">'+(upKey===k?'Subiendo…':'Cambiar foto')+'<input type="file" accept="image/*" data-photo="'+k+'"></label></div>'}).join('')+'</div></div>';h+='<div class="card"><h3>Datos del local</h3><label class="field">WhatsApp de reservas (con código de país)<input id="e-wa" value="'+esc(E.wa)+'" inputmode="tel"></label><label class="field">Instagram (sin @)<input id="e-ig" value="'+esc(E.ig)+'"></label><label class="field">Nota al pie<input id="e-note" value="'+esc(E.note)+'"></label></div>';
   E.sections.forEach((s,si)=>{
@@ -443,6 +444,7 @@ document.addEventListener("click",async e=>{
   const act=t.dataset.act,id=t.dataset.i;
   if(act==="top"||act==="up"||act==="down"){const r=at(id),a=r.cat.items,i=r.i,j=act==="top"?0:act==="up"?i-1:i+1;if(j<0||j>=a.length||j===i)return;const [it]=a.splice(i,1);a.splice(j,0,it);delArm=null;mark();drawPanel();return}
   if(act==="ctop"||act==="cup"||act==="cdown"){const [a,i]=id.split("-").map(Number),arr=E.sections[a].cats,j=act==="ctop"?0:act==="cup"?i-1:i+1;if(j<0||j>=arr.length||j===i)return;const [c]=arr.splice(i,1);arr.splice(j,0,c);delArm=null;mark();drawPanel();return}
+  if(act==="navtog"){if(E.navidad_off)delete E.navidad_off;else E.navidad_off=true;mark();drawPanel();return}
   if(act==="top1"){const r=at(id);if(r.it.top)delete r.it.top;else r.it.top=true;E.topDate=new Date().toISOString().slice(0,10);mark();drawPanel();return}
   if(act==="hide"){const r=at(id);if(r.it.x)delete r.it.x;else r.it.x=true;mark();drawPanel();return}
   if(act==="del"){if(delArm!==id){delArm=id;drawPanel();return}const r=at(id);r.cat.items.splice(r.i,1);delArm=null;mark();drawPanel();return}
@@ -497,9 +499,10 @@ function drawLogin(){
 async function loadStats(){
   if(!sb||!session)return;
   const since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
-  const {data,error}=await sb.from("visits").select("day,device,source,created_at").gte("day",since).order("created_at",{ascending:false}).limit(20000);
+  let {data,error}=await sb.from("visits").select("day,device,source,created_at").gte("day",since).order("created_at",{ascending:false}).limit(20000);
   if(error){statsHtml="No pude cargar las visitas.";}
   else{
+    const isNav=v=>v.source==="navidad"||String(v.device).startsWith("navidad|");const navR=data.filter(isNav);data=data.filter(v=>!isNav(v));
     const hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"});
     const dia=n=>new Date(Date.now()-n*864e5).toLocaleDateString("en-CA",{timeZone:"America/Caracas"});
     const pid=v=>v.device.split("|")[1]||v.device;
@@ -510,13 +513,15 @@ async function loadStats(){
     const SRC={qr:"QR",instagram:"Instagram",facebook:"Facebook",whatsapp:"WhatsApp",google:"Google",link:"Link directo"};
     const cuenta=(rows,f)=>{const m={};const seen={};rows.forEach(v=>{const k=f(v),p=pid(v);seen[k]=seen[k]||new Set();seen[k].add(p)});Object.keys(seen).forEach(k=>m[k]=seen[k].size);return Object.entries(m).sort((x,y)=>y[1]-x[1])};
     const barras=(list,total,names)=>list.map(([k,n])=>'<div class="bar-r"><span>'+esc(names[k]||k)+'</span><i style="width:'+Math.max(4,Math.round(n/Math.max(1,total)*100))+'%"></i><b>'+n+'</b></div>').join("")||'<p class="status">Sin datos aún</p>';
+    const nP=r=>new Set(r.map(v=>v.device.split("|")[1]||v.device)).size;const nDias=[];for(let i=6;i>=0;i--){const d=dia(i);nDias.push([d,nP(navR.filter(v=>v.day===d))])}const nmx=Math.max(1,...nDias.map(x=>x[1]));
+    const navHtml='<h3>Menú Navideño</h3><div class="kpis"><div><b>'+nP(navR.filter(v=>v.day===hoy))+'</b><span>personas hoy</span></div><div><b>'+nP(navR.filter(v=>v.day>=d7))+'</b><span>últimos 7 días</span></div><div><b>'+nP(navR)+'</b><span>total (30 días)</span></div></div><div class="chart">'+nDias.map(([d,n])=>'<div class="col" title="'+d+': '+n+'"><b>'+(n||"")+'</b><i style="height:'+Math.round(n/nmx*100)+'%"></i><span>'+d.slice(8)+'</span></div>').join("")+'</div><p class="status" style="margin-bottom:18px">Personas distintas que abrieron el link /navidad. Tus visitas con sesión iniciada no cuentan.</p>';
     const t30=per(data);
     const dias=[];for(let i=13;i>=0;i--){const d=dia(i);dias.push([d,per(data.filter(v=>v.day===d))])}
     const mx=Math.max(1,...dias.map(x=>x[1]));
     const graf='<div class="chart">'+dias.map(([d,n])=>'<div class="col" title="'+d+': '+n+'"><b>'+(n||"")+'</b><i style="height:'+Math.round(n/mx*100)+'%"></i><span>'+d.slice(8)+'</span></div>').join("")+'</div>';
     const horas=new Array(24).fill(0);data.forEach(v=>{if(v.created_at){const h=+new Date(v.created_at).toLocaleString("en-US",{timeZone:"America/Caracas",hour:"numeric",hour12:false})%24;horas[h]++}});
     const top=horas.map((n,h)=>[h,n]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([h])=>{const f=x=>(x%12||12)+(x<12?" am":" pm");return f(h)+" a "+f((h+1)%24)});
-    statsHtml='<h3>Visitas</h3><div class="kpis"><div><b>'+per(rHoy)+'</b><span>personas hoy</span></div><div><b>'+per(r7)+'</b><span>últimos 7 días</span></div><div><b>'+t30+'</b><span>últimos 30 días</span></div></div>'+
+    statsHtml=navHtml+'<h3>Visitas</h3><div class="kpis"><div><b>'+per(rHoy)+'</b><span>personas hoy</span></div><div><b>'+per(r7)+'</b><span>últimos 7 días</span></div><div><b>'+t30+'</b><span>últimos 30 días</span></div></div>'+
       '<h4 class="caps sub">Personas por día (últimas 2 semanas)</h4>'+graf+
       '<h4 class="caps sub">De dónde vienen (30 días)</h4>'+barras(cuenta(data,v=>v.source||"link"),t30,SRC)+
       '<h4 class="caps sub">Dispositivo (30 días)</h4>'+barras(cuenta(data,v=>v.device.split("|")[0]),t30,DEV)+

@@ -55,6 +55,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
 @media (min-width:700px){.fab{right:50%;transform:translateX(50%)}@keyframes pop{from{opacity:0}to{opacity:1}}}
 @media (prefers-reduced-motion:reduce){.ns{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.fab{animation:none}}
+.fin2{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px}
+.fin2 h1{margin:0;font-family:var(--serif);font-size:42px;color:var(--gold);line-height:1.05}.fin2 p{margin:0;color:var(--mute);max-width:32ch}
+.fin2 a{margin-top:10px;padding:12px 24px;border-radius:999px;background:var(--gold);color:#3a0c18;text-decoration:none;font-weight:500}
 </style>
 </head>
 <body>
@@ -81,6 +84,24 @@ if("IntersectionObserver" in window){
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})})}}),{rootMargin:"-30% 0px -60% 0px"});
   document.querySelectorAll(".ns").forEach(s=>so.observe(s));
 }else document.querySelectorAll(".ns").forEach(s=>s.classList.add("in"));
+
+/* menú temporal: se apaga el 1 de enero o cuando lo apagues desde el panel */
+const SBU="https://citiogjptygknzmmdhxv.supabase.co",SBK="sb_publishable_MJDUnD8UNhheEWoM74wEgQ_DhthKd9z";
+function terminado(){document.body.innerHTML='<div class="fin2"><h1>Este menú ya terminó</h1><p>Gracias por acompañarnos en Navidad y Fin de Año. ¡Les deseamos un próspero 2027!</p><a href="/">Ver la carta</a></div>';document.body.style.paddingBottom="0"}
+const hoyVE=new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"});
+if(hoyVE>="2027-01-01")terminado();
+else{
+  fetch(SBU+"/rest/v1/menu_state?id=eq.1&select=off:data->>navidad_off",{headers:{apikey:SBK}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j[0]&&j[0].off==="true")terminado()}).catch(()=>{});
+  (async()=>{try{
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))return}
+    if(sessionStorage.getItem("visitaNav"))return;sessionStorage.setItem("visitaNav","1");
+    let id=localStorage.getItem("dev212")||"";if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("dev212",id)}
+    const ua=navigator.userAgent,t=/iPhone|iPad|iPod/i.test(ua)?"iphone":/Android/i.test(ua)?"android":/Mobi/i.test(ua)?"movil":"escritorio";
+    const post=b=>fetch(SBU+"/rest/v1/visits",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(b)});
+    const r=await post({device:t+"|"+id,source:"navidad"});
+    if(!r.ok)await post({device:"navidad|"+id});
+  }catch(e){}})();
+}
 </script>
 </body>
 </html>
