@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Antojo · Pide lo que se te antoja</title>
-<meta name="description" content="Directorio de restaurantes y negocios de Lechería, Barcelona y Puerto La Cruz. Mira el menú con fotos, arma tu pedido y envíalo por WhatsApp.">
-<meta name="theme-color" content="#FF4D2E">
+<title>212 Lounge & Restaurant · Menú y pedidos</title>
+<meta name="description" content="212 Lounge & Restaurant, Lechería. Menú con fotos y precios, pedidos para delivery o pick up por WhatsApp, reservas y eventos.">
+<meta name="theme-color" content="#0E0E0E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: callejero, alegre, con hambre · IDEA: un letrero de neón de comida en la noche de Lechería
    PICTURE: el plato grande y el letrero que arma "Antojo" · COLOUR: chile #FF4D2E, tinta, crema, un toque de mango
    TYPE: Unbounded para títulos, Plus Jakarta Sans para leer · LAYOUT: una columna de teléfono que se abre en pantallas grandes */
-:root{color-scheme:light dark;--bg:light-dark(#FFF7F0,#120D0B);--card:light-dark(#FFFFFF,#1E1714);--ink:light-dark(#1B1310,#FBEFE6);--mut:light-dark(#7A6A62,#B5A39A);--line:light-dark(#F0E2D8,#2E2420);--chile:#FF4D2E;--chile2:#E23A1C;--mango:#FFB21E;--soft:light-dark(#FFE9E1,#3A1D15)}
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F1,#0B0B0B);--card:light-dark(#FFFFFF,#171615);--ink:light-dark(#111,#F4EFE6);--mut:light-dark(#6F6A63,#A8A196);--line:light-dark(#E8E3DA,#2A2724);--chile:light-dark(#0E0E0E,#F4EFE6);--chile2:light-dark(#0E0E0E,#E9D9B8);--mango:#C9A96E;--soft:light-dark(#F1ECE4,#26221D)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3,.disp{font-family:Unbounded,"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3,.disp{font-family:Outfit,"Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--mango);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
 .hide{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--chile);color:#fff;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--chile);color:var(--bg);font-weight:800;text-decoration:none}
 .btn:active{transform:scale(.98)}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.9rem;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.row::-webkit-scrollbar{display:none}
 .price{font-weight:800;white-space:nowrap}
-.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--chile2)}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -88,7 +88,7 @@ button{cursor:pointer;border:0;background:none}
 footer{margin:40px 0 0;padding:26px 0 40px;color:var(--mut);font-size:.85rem;border-top:1.5px solid var(--line)}
 .note{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 </style>
-<div id="home">
+<div id="home" style="display:none">
   <header class="top"><div class="wrap">
     <div class="logo"><i>A</i>antojo</div>
     <button class="city" id="cityBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="cityName">Lechería</span></button>
@@ -159,7 +159,7 @@ footer{margin:40px 0 0;padding:26px 0 40px;color:var(--mut);font-size:.85rem;bor
 .sinfo p{margin:4px 0 0;color:var(--mut);font-size:.88rem}
 .pills{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--bg)}
-.pill.on{color:#11924A}.pill.off{color:var(--chile2)}
+.pill.on{color:#11924A}.pill.off{color:#D92D20}
 .stick{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(8px + env(safe-area-inset-top)) 0 8px;margin-top:14px}
 .ssr{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;min-height:48px;margin-bottom:8px}
 .ssr input{flex:1;border:0;outline:0;background:none;font-size:16px;min-height:44px}
@@ -168,26 +168,26 @@ footer{margin:40px 0 0;padding:26px 0 40px;color:var(--mut);font-size:.85rem;bor
 .fc{scroll-snap-align:start;text-align:left;border-radius:22px;overflow:hidden;background:var(--card);border:1.5px solid var(--line)}
 .fc .im{aspect-ratio:4/3;background:var(--soft) center/cover}
 .fc div:last-child{padding:12px 14px}
-.fc h3{font-size:.92rem;font-family:"Plus Jakarta Sans";font-weight:800;letter-spacing:0}
+.fc h3{font-size:.92rem;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:0}
 .csec{padding-top:18px}
 .csec h2{font-size:1.15rem;margin:6px 0 10px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 @media(max-width:600px){.items{grid-template-columns:1fr}}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;text-align:left;padding:12px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);align-items:center}
-.it h3{font-family:"Plus Jakarta Sans";font-weight:800;font-size:.98rem;letter-spacing:0;line-height:1.25}
+.it h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:.98rem;letter-spacing:0;line-height:1.25}
 .it p{margin:4px 0 8px;color:var(--mut);font-size:.84rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it .ph{position:relative;width:108px;height:108px;border-radius:16px;background:var(--soft) center/cover}
-.it .ph .add,.fc .add{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;border-radius:50%;background:var(--chile);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:800;box-shadow:0 4px 10px #ff4d2e66}
-.it .qn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--chile);color:#fff;font-size:.75rem;font-weight:800;margin-left:6px;padding:0 6px}
+.it .ph .add,.fc .add{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;border-radius:50%;background:var(--chile);color:var(--bg);display:grid;place-items:center;font-size:1.4rem;font-weight:800;box-shadow:0 4px 10px #0004}
+.it .qn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--mango);color:#111;font-size:.75rem;font-weight:800;margin-left:6px;padding:0 6px}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 .shopfoot{margin:40px 0 0;padding:20px 0 140px;color:var(--mut);font-size:.82rem;text-align:center}
-.cartbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%) translateY(140%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 28px));min-height:62px;border-radius:22px;background:var(--chile);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;font-weight:800;box-shadow:0 14px 34px #ff4d2e66;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.cartbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%) translateY(140%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 28px));min-height:62px;border-radius:22px;background:var(--chile);color:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;font-weight:800;box-shadow:0 14px 34px #0005;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
 .cartbar.show{transform:translateX(-50%)}
-.cartbar span.n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:#fff3;margin-right:10px}
-.cartbar b{background:#1B1310;border-radius:16px;padding:10px 14px}
+.cartbar span.n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--mango);color:#111;margin-right:10px}
+.cartbar b{background:color-mix(in srgb,var(--bg) 16%,transparent);border-radius:16px;padding:10px 14px}
 </style>
 <div class="shop" id="shop">
-  <div class="cover" id="cover"><div class="bar"><a class="rb" href="#inicio" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 18-6-6 6-6"/></svg></a><button class="rb" id="shareBtn" aria-label="Compartir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></div></div>
+  <div class="cover" id="cover"><div class="bar"><a class="rb" href="https://instagram.com/212lecheria" target="_blank" rel="noopener" aria-label="Instagram de 212"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><button class="rb" id="shareBtn" aria-label="Compartir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></button></div></div>
   <div class="wrap">
     <div class="sinfo"><div class="card">
       <div class="slogo" id="slogo"></div>
@@ -236,7 +236,7 @@ textarea:focus,.inp:focus,select:focus{border-color:var(--chile)}
 .pays{display:flex;flex-wrap:wrap;gap:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:420px){.two{grid-template-columns:1fr}}
-.err{color:var(--chile2);font-weight:700;font-size:.86rem;margin:10px 0 0}
+.err{color:#D92D20;font-weight:700;font-size:.86rem;margin:10px 0 0}
 .toast{position:fixed;z-index:60;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-150%);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .3s;white-space:nowrap}
 .toast.show{transform:translate(-50%,0)}
 .sent{text-align:center;padding:30px 20px}
@@ -246,7 +246,7 @@ textarea:focus,.inp:focus,select:focus{border-color:var(--chile)}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
 
-<script src="/menu.js"></script>
+<script src="menu.js"></script>
 <script>
 {
 const MENU212 = window.MENU212 || [];
@@ -279,7 +279,7 @@ const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const isOpen = (b) => { if (!b.open) return null; const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= b.open[0] && h < b.open[1]; };
 const hrs = (h) => (h === 24 ? "12:00 am" : h === 12 ? "12:00 pm" : h > 12 ? `${h - 12}:00 pm` : `${h}:00 am`);
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
-let cat = "todo", q = "", cur = null, cart = store.get("antojo_cart", {}), form = store.get("antojo_form", { mode: "delivery", zone: 0, pay: "Pago móvil", name: "", phone: "", addr: "" });
+let cat = "todo", q = "", cur = null, cart = store.get("m212_cart", {}), form = store.get("m212_form", { mode: "delivery", zone: 0, pay: "Pago móvil", name: "", phone: "", addr: "" });
 const toast = (t) => { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 1800); };
 
 /* ---------- directorio ---------- */
@@ -308,11 +308,11 @@ function drawShop() {
   $("cover").style.backgroundImage = `url('${IMG(b.cover, 1200)}')`;
   $("slogo").style.backgroundImage = `url('${IMG(b.logo, 200)}')`;
   $("sname").textContent = b.name; $("saddr").textContent = `${b.city} · ${b.addr}`;
-  $("spills").innerHTML = `<span class="pill ${o ? "on" : "off"}">● ${o ? "Abierto" : "Cerrado"} · ${hrs(b.open[0])} a ${hrs(b.open[1])}</span><span class="pill">Delivery desde ${money(Math.min(...b.zones.map((z) => z[1])))}</span><span class="pill">Pick up</span>`;
+  $("spills").innerHTML = `<span class="pill ${o ? "on" : "off"}">● ${o ? "Abierto" : "Cerrado"} · ${hrs(b.open[0])} a ${hrs(b.open[1])}</span><span class="pill">Delivery desde ${money(Math.min(...b.zones.map((z) => z[1])))}</span><span class="pill">Pick up</span><a class="pill" style="text-decoration:none;color:inherit" href="https://wa.me/${b.wa}?text=${encodeURIComponent("Hola 212, quiero hacer una reserva")}" target="_blank" rel="noopener">Reservar mesa</a><a class="pill" style="text-decoration:none;color:inherit" href="https://wa.me/${b.wa}?text=${encodeURIComponent("Hola 212, quiero información para un evento")}" target="_blank" rel="noopener">Eventos y celebraciones</a>`;
   $("tabs").innerHTML = b.menu.map((c, i) => `<button class="chip" data-t="${i}">${esc(c.c)}</button>`).join("");
   const fi = FEAT212.map((n) => allItems(b).find((i) => i.n === n)).filter(Boolean);
   $("feat").innerHTML = fi.map((i) => `<button class="fc" data-i="${i.k}"><div class="im" style="background-image:url('${IMG(i.i, 520)}')"></div><div><h3>${esc(i.n)}</h3><span class="price">${money(i.p)}</span></div></button>`).join("");
-  $("sfoot").innerHTML = `${esc(b.name)} · ${esc(b.addr)}<br>Horario: ${hrs(b.open[0])} a ${hrs(b.open[1])} · Pedido por WhatsApp, sin pagos en la app`;
+  $("sfoot").innerHTML = `${esc(b.name)} · ${esc(b.addr)}<br>Horario: ${hrs(b.open[0])} a ${hrs(b.open[1])} · <a href="https://instagram.com/212lecheria" target="_blank" rel="noopener" style="color:inherit">@212lecheria</a><br>Haces el pedido aquí y lo pagas por WhatsApp con 212.`;
   drawMenu(); drawBar();
 }
 function drawMenu() {
@@ -324,7 +324,7 @@ function drawMenu() {
   $("menu").innerHTML = html || `<div class="empty">No hay nada con "${esc(nq)}" en este menú.</div>`;
   spy();
 }
-function drawBar() { const n = lines().reduce((a, l) => a + l.q, 0); $("cbn").textContent = n; $("cbt").textContent = money(subtotal()); $("cartbar").classList.toggle("show", n > 0); store.set("antojo_cart", cart); }
+function drawBar() { const n = lines().reduce((a, l) => a + l.q, 0); $("cbn").textContent = n; $("cbt").textContent = money(subtotal()); $("cartbar").classList.toggle("show", n > 0); store.set("m212_cart", cart); }
 function spy() { const secs = [...document.querySelectorAll("[data-sec]")]; let on = secs[0]?.dataset.sec; for (const s of secs) if (s.getBoundingClientRect().top < 150) on = s.dataset.sec;
   document.querySelectorAll("#tabs .chip").forEach((t) => { const a = t.dataset.t === on; if (a !== (t.getAttribute("aria-pressed") === "true")) { t.setAttribute("aria-pressed", a); if (a) t.scrollIntoView({ inline: "center", block: "nearest" }); } }); }
 
@@ -354,30 +354,30 @@ function cartSheet() {
     <div class="tot"><div><span>Subtotal</span><span class="price">${money(st)}</span></div>${f.mode === "delivery" ? `<div><span>Delivery · ${esc(z[0])}</span><span class="price">${money(dl)}</span></div>` : ""}<div class="g"><span>Total</span><span class="price">${money(st + dl)}</span></div></div>
     <div class="err hide" id="err"></div></div>
     <div class="actions"><button class="btn" id="sendBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pedido por WhatsApp</button></div>`, "cart");
-  const sv = () => { const g = (id) => $(id) && $(id).value; f.name = g("nm") ?? f.name; f.phone = g("ph") ?? f.phone; if ($("addr")) f.addr = $("addr").value; store.set("antojo_form", f); };
+  const sv = () => { const g = (id) => $(id) && $(id).value; f.name = g("nm") ?? f.name; f.phone = g("ph") ?? f.phone; if ($("addr")) f.addr = $("addr").value; store.set("m212_form", f); };
   const S = $("sheet");
   S.querySelectorAll("[data-cq]").forEach((b) => (b.onclick = () => { sv(); const x = bag()[b.dataset.k]; x.q += Number(b.dataset.cq); if (x.q <= 0) delete bag()[b.dataset.k]; drawBar(); drawMenu(); const y = S.scrollTop; cartSheet(); S.scrollTop = y; }));
   S.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { sv(); f.mode = b.dataset.m; const y = S.scrollTop; cartSheet(); S.scrollTop = y; }));
-  S.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { sv(); f.pay = b.dataset.p; S.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-pressed", x === b)); store.set("antojo_form", f); }));
+  S.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { sv(); f.pay = b.dataset.p; S.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-pressed", x === b)); store.set("m212_form", f); }));
   if ($("zone")) $("zone").onchange = () => { sv(); f.zone = Number($("zone").value); const y = S.scrollTop; cartSheet(); S.scrollTop = y; };
   ["nm", "ph", "addr"].forEach((id) => $(id) && ($(id).oninput = sv));
   $("sendBtn").onclick = () => { sv(); const e = $("err");
     const miss = !f.name.trim() ? "Escribe tu nombre." : f.phone.replace(/\D/g, "").length < 10 ? "Escribe un teléfono válido." : f.mode === "delivery" && !f.addr.trim() ? "Escribe la dirección de entrega." : "";
     if (miss) { e.textContent = miss; e.classList.remove("hide"); e.scrollIntoView({ block: "center" }); return; }
-    const t = [`*Nuevo pedido · ${cur.name}*`, `(hecho en antojo)`, "", ...L.map((l) => `• ${l.q} × ${l.it.n} — ${money(l.it.p * l.q)}${l.note ? `\n   _${l.note}_` : ""}`), "",
+    const t = [`*Nuevo pedido · ${cur.name}*`, "", ...L.map((l) => `• ${l.q} × ${l.it.n} — ${money(l.it.p * l.q)}${l.note ? `\n   _${l.note}_` : ""}`), "",
       `Subtotal: ${money(st)}`, f.mode === "delivery" ? `Delivery (${z[0]}): ${money(dl)}` : "Pick up en el local", `*Total: ${money(st + dl)}*`, "",
       `*Pago:* ${f.pay}`, `*Nombre:* ${f.name.trim()}`, `*Teléfono:* ${f.phone.trim()}`, f.mode === "delivery" ? `*Dirección:* ${f.addr.trim()}` : ""].filter((x) => x !== null).join("\n");
     const url = `https://wa.me/${cur.wa}?text=${encodeURIComponent(t)}`;
     cart[cur.id] = {}; drawBar(); drawMenu();
-    openSheet(`<div class="sent"><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>¡Pedido listo!</h2><p style="color:var(--mut)">Se abrió WhatsApp con tu pedido para ${esc(cur.name)}. Solo dale a enviar. Ahí te pasan los datos de pago.</p><p><a class="btn" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></p><p><button class="chip" data-close>Seguir viendo el menú</button></p></div>`, "sent");
+    openSheet(`<div class="sent"><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>¡Pedido listo!</h2><p style="color:var(--mut)">Se abrió WhatsApp con tu pedido. Solo dale a enviar y ahí te pasamos los datos de pago.</p><p><a class="btn" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></p><p><button class="chip" data-close>Seguir viendo el menú</button></p></div>`, "sent");
     window.open(url, "_blank"); };
 }
 
 /* ---------- navegación ---------- */
 function route() {
-  const h = location.hash.slice(1), b = BIZ.find((x) => x.id === h && !x.soon);
+  const b = BIZ[0];
   closeSheet();
-  if (b) { cur = b; $("home").style.display = "none"; $("shop").style.display = "block"; $("sq").value = ""; drawShop(); document.title = `${b.name} · antojo`; window.scrollTo(0, 0); }
+  if (b) { cur = b; $("home").style.display = "none"; $("shop").style.display = "block"; $("sq").value = ""; drawShop(); document.title = "212 Lounge & Restaurant · Menú y pedidos"; window.scrollTo(0, 0); }
   else { cur = null; $("shop").style.display = "none"; $("home").style.display = "block"; $("cartbar").classList.remove("show"); document.title = "Antojo · Pide lo que se te antoja"; drawCats(); drawBiz(); }
 }
 window.addEventListener("hashchange", route);
