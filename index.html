@@ -577,13 +577,15 @@ async function sendOp(){
 }
 
 shell();render();jumpEsp();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 (async()=>{
+  try{const c=JSON.parse(localStorage.getItem("menu212")||"null");if(c&&c.sections&&c.sections.length){D=c;seedEsp(D);D.sections.forEach(x=>x.cats.forEach(c=>{if(c.note==="Elige 2 con tu plato o corte.")c.note="Elige 1 con tu plato o corte."}));shell();render();jumpEsp()}}catch(e){}
   if(!window.supabase)return;
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   try{
     const {data}=await sb.from("menu_state").select("data").eq("id",1).maybeSingle();
     if(data&&data.data&&data.data.siteUrl){const to=cleanUrl(data.data.siteUrl);try{const h=new URL(to).host;if(h&&h!==location.host&&/\.vercel\.app$/.test(location.hostname)){location.replace(to+(ORIGEN!=="link"?"/?o="+ORIGEN:"/")+location.hash);return}}catch(e){}}
-    if(data&&data.data&&data.data.sections&&data.data.sections.length){D=data.data;seedEsp(D);D.sections.forEach(x=>x.cats.forEach(c=>{if(c.note==="Elige 2 con tu plato o corte.")c.note="Elige 1 con tu plato o corte."}));shell();render();jumpEsp()}
+    if(data&&data.data&&data.data.sections&&data.data.sections.length){try{localStorage.setItem("menu212",JSON.stringify(data.data))}catch(e){}D=data.data;seedEsp(D);D.sections.forEach(x=>x.cats.forEach(c=>{if(c.note==="Elige 2 con tu plato o corte.")c.note="Elige 1 con tu plato o corte."}));shell();render();jumpEsp()}
   }catch(e){}
   try{await logVisit()}catch(e){}
   try{
