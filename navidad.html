@@ -89,7 +89,7 @@ if("IntersectionObserver" in window){
 
 /* menú temporal: se apaga el 1 de enero a las 2:00 pm o cuando lo apagues desde el panel */
 const SBU="https://citiogjptygknzmmdhxv.supabase.co",SBK="sb_publishable_MJDUnD8UNhheEWoM74wEgQ_DhthKd9z";
-function terminado(){document.body.innerHTML='<div class="fin2"><h1>Este menú ya terminó</h1><p>Gracias por acompañarnos en Navidad y Fin de Año. ¡Les deseamos un próspero 2027!</p><a href="/">Ver la carta</a></div>';document.body.style.paddingBottom="0"}
+function terminado(){document.body.innerHTML='<div class="fin2"><h1>Este menú ya terminó</h1><p>Gracias por acompañarnos en Navidad y Fin de Año. ¡Les deseamos un próspero 2027!</p></div>';document.body.style.paddingBottom="0"}
 if(Date.now()>=new Date("2027-01-01T14:00:00-04:00").getTime())terminado();
 else{
   fetch(SBU+"/rest/v1/menu_state?id=eq.1&select=off:data->>navidad_off",{headers:{apikey:SBK}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j[0]&&j[0].off==="true")terminado()}).catch(()=>{});
