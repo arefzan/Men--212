@@ -11,61 +11,78 @@
 <meta property="og:description" content="Nuestros desayunos. Precios incluyen IVA, sin 10% de servicio.">
 <meta property="og:url" content="https://menu.212lecheria.com.ve/desayuno">
 <meta property="og:image" content="https://menu.212lecheria.com.ve/icon-512.png">
-<meta name="theme-color" content="#f4f1ec">
+<meta name="theme-color" content="#0c0f22">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1612;--gold:#a8742a;--gold2:#c99a4b;--mute:#4a4238;--paper:#f6f3ee;--sans:"Jost",system-ui,sans-serif;--deco:"Poiret One","Jost",system-ui,sans-serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.45;-webkit-font-smoothing:antialiased;
- background:
-  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900' viewBox='0 0 600 900' fill='none' stroke='%23888' stroke-linecap='round'><path d='M-20 120 C120 160 200 60 340 140 S520 200 640 120' stroke-opacity='.16' stroke-width='1.6'/><path d='M-20 420 C80 380 220 470 330 400 S520 330 640 440' stroke-opacity='.12' stroke-width='1.2'/><path d='M60 -10 C90 160 40 300 150 460 S260 700 220 920' stroke-opacity='.13' stroke-width='1.4'/><path d='M470 -10 C430 150 520 300 470 470 S380 720 440 920' stroke-opacity='.11' stroke-width='1.2'/><path d='M-20 760 C140 700 260 820 400 740 S560 700 640 780' stroke-opacity='.13' stroke-width='1.4'/></svg>") center top/600px 900px repeat-y,
-  radial-gradient(900px 600px at 20% 0,#fff 0,transparent 70%),var(--paper);
- padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}
-.wrap{max-width:560px;margin:0 auto;padding:30px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
-header{text-align:center}
-.orn{display:block;width:min(300px,78%);height:auto;margin:0 auto}
-h1{margin:6px 0 4px;font-family:var(--deco);font-weight:400;font-size:clamp(40px,12vw,56px);letter-spacing:.14em;text-transform:uppercase;color:#3a2a10}
-.sub{margin:0;font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-section{margin:26px 0 0}
-section>h2{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:var(--deco);font-weight:400;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#3a2a10}
-section>h2::before,section>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
-section>h2::after{transform:scaleX(-1)}
-.it{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(168,116,42,.22)}
+:root{--bg:#0c0f22;--bg2:#151a38;--gold:#e6c37e;--gold2:#b98a3e;--cream:#f5ecd9;--mute:rgba(245,236,217,.68);--line:rgba(230,195,126,.2);--deco:"Poiret One","Jost",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--g:linear-gradient(135deg,#f6dfa8,#c99a4b 55%,#8f6428)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:300;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 50% -8%,rgba(230,195,126,.2),transparent 70%),radial-gradient(500px 500px at 100% 55%,rgba(60,80,170,.22),transparent 70%),radial-gradient(500px 400px at 0 85%,rgba(185,138,62,.1),transparent 70%),var(--bg)}
+.hero{position:relative;text-align:center;padding:34px 20px 8px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-30px;width:520px;height:260px;transform:translateX(-50%);opacity:.5;background:repeating-conic-gradient(from 270deg at 50% 100%,rgba(230,195,126,.55) 0 1.2deg,transparent 1.2deg 7.5deg);-webkit-mask-image:radial-gradient(closest-side at 50% 100%,#000 25%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 100%,#000 25%,transparent 100%)}
+.logo{position:relative;display:block;width:78px;height:106px;margin:0 auto 6px;background:var(--g);-webkit-mask:url(/logo-212.png) center/contain no-repeat;mask:url(/logo-212.png) center/contain no-repeat}
+.k{position:relative;margin:0;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+h1{position:relative;margin:8px 0 0;font-family:var(--deco);font-weight:400;font-size:clamp(36px,11vw,60px);line-height:1;letter-spacing:.06em;text-transform:uppercase;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 0;color:var(--gold2);max-width:340px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.orn::after{transform:scaleX(-1)}
+.orn i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.lead{position:relative;margin:14px auto 0;max-width:340px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:20;margin-top:18px;padding:10px 0 10px max(14px,env(safe-area-inset-left,0px));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(var(--bg) 72%,rgba(12,15,34,0));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--cream);text-decoration:none;font-size:13.5px;letter-spacing:.04em;transition:.25s}
+nav a.on{background:var(--g);color:#1d1406;border-color:transparent;font-weight:500}
+main{max-width:600px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+section{margin:28px 0 0;scroll-margin-top:62px;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+section.in{opacity:1;transform:none}
+section>h2{margin:0 0 12px;text-align:center;font-family:var(--deco);font-weight:400;font-size:27px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+section>h2 span{display:inline-block;padding:0 14px;position:relative}
+section>h2 span::before,section>h2 span::after{content:"";position:absolute;top:50%;width:34px;height:1px;background:var(--gold2)}
+section>h2 span::before{right:100%}section>h2 span::after{left:100%}
+.card{padding:6px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:0 12px 34px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.it{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(230,195,126,.14)}
 .it:last-child{border-bottom:0}
 .it .t{min-width:0}
-.it b{display:block;font-weight:700;font-size:16.5px;line-height:1.25}
-.it .d{display:block;margin-top:2px;color:var(--mute);font-size:14px;line-height:1.4}
-.it .p{flex:0 0 auto;font-weight:700;font-size:17px;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
-.it.sub2 b{font-weight:500;font-size:15.5px}
-.grp{margin:10px 0 0;font-weight:700;font-size:16.5px}
-footer{margin:30px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
-footer .orn{width:min(220px,60%);margin-bottom:12px}
+.it b{display:block;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2;color:var(--cream)}
+.it .d{display:block;margin-top:4px;color:var(--mute);font-size:14px;line-height:1.45}
+.it .p{flex:0 0 auto;padding:3px 11px;border-radius:999px;border:1px solid var(--gold2);color:var(--gold);font-weight:500;font-size:15.5px;font-variant-numeric:lining-nums tabular-nums;background:rgba(230,195,126,.08)}
+.it.sub2{padding:11px 0}.it.sub2 b{font-family:var(--sans);font-weight:400;font-size:16px}
+.grp{margin:14px 0 0;font-family:var(--deco);font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+footer{max-width:600px;margin:34px auto 0;padding:0 24px;text-align:center;font-size:12.5px;color:var(--mute)}
+footer .orn{margin:0 auto 14px}
+@media (prefers-reduced-motion:reduce){section{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <svg class="orn" viewBox="0 0 300 40" fill="none" stroke="#c99a4b" stroke-width="1.4" aria-hidden="true"><path d="M0 14H110M190 14H300M20 22H120M180 22H280"/><path d="M110 14l20 18 20-18 20 18 20-18" transform="translate(-10 -2)"/><path d="M140 14l10-10 10 10-10 10z" fill="#c99a4b" stroke="none"/></svg>
+<header class="hero">
+  <span class="logo" role="img" aria-label="212 Lounge & Restaurant"></span>
+  <p class="k">Lounge &amp; Restaurant</p>
   <h1>Desayuno</h1>
-  <p class="sub">212 Lounge &amp; Restaurant</p>
+  <div class="orn" aria-hidden="true"><i></i></div>
+  <p class="lead">Para empezar bien el día</p>
 </header>
-
-<section>
-  <h2>Para empezar</h2>
+<nav id="nav" aria-label="Secciones"><a href="#inicio">Para empezar</a><a href="#sandwiches">Sándwiches</a><a href="#huevos">Huevos</a><a href="#desayunos">Desayunos</a><a href="#panquecas">Panquecas</a><a href="#arepas">Arepas</a><a href="#empanadas">Empanadas</a></nav>
+<main>
+<section id="inicio" data-t="Para empezar">
+  <h2><span>Para empezar</span></h2>
+<div class="card">
   <div class="it"><div class="t"><b>Tequeños</b><span class="d">Seis exquisitos tequeños de la casa.</span></div><span class="p">$8</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Sándwiches</h2>
+<section id="sandwiches" data-t="Sándwiches">
+  <h2><span>Sándwiches</span></h2>
+<div class="card">
   <div class="it"><div class="t"><b>Panino di melanzane al costra di parmigiano</b><span class="d">Un delicioso sándwich de berenjena asada con costra de parmesano, rellena de tomates secos, albahaca, queso mozzarella y rúcula, acompañada de mayo-pesto.</span></div><span class="p">$9</span></div>
   <div class="it"><div class="t"><b>Sándwich Toscana</b><span class="d">Pan tostado, acompañado de jamón serrano, queso ricotta, rúcula, tomates cherry y reducción de balsámico.</span></div><span class="p">$11</span></div>
   <div class="it"><div class="t"><b>Sándwich de pollo</b><span class="d">Sándwich relleno de pollo jugoso a la plancha, tomate fresco, salsa de la casa, stracciatella y mix de lechuga baby.</span></div><span class="p">$11</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Huevos</h2>
+<section id="huevos" data-t="Huevos">
+  <h2><span>Huevos</span></h2>
+<div class="card">
   <div class="it"><div class="t"><b>Benedictinos</b><span class="d">Clásico benedictino, acompañado de pan tostado, jamón, aguacate y nuestra salsa holandesa.</span></div><span class="p">$9</span></div>
   <div class="it"><div class="t"><b>Huevos rancheros</b><span class="d">Salsa ranchera, huevos y aguacate, acompañados de queso planchado.</span></div><span class="p">$11</span></div>
   <div class="it"><div class="t"><b>Tortilla española</b><span class="d">Clásica tortilla española: papas, cebolla, huevos y chorizo.</span></div><span class="p">$14</span></div>
@@ -74,33 +91,41 @@ footer .orn{width:min(220px,60%);margin-bottom:12px}
   <div class="it sub2"><div class="t"><b>Omelette con espinaca</b></div><span class="p">$9</span></div>
   <div class="it sub2"><div class="t"><b>Omelette con jamón</b></div><span class="p">$9</span></div>
   <div class="it sub2"><div class="t"><b>Clásico omelette de su elección, acompañado de queso mozzarella</b></div><span class="p">$9</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Desayunos</h2>
+<section id="desayunos" data-t="Desayunos">
+  <h2><span>Desayunos</span></h2>
+<div class="card">
   <div class="it"><div class="t"><b>Desayuno criollo: (carne, pollo, pescado)</b><span class="d">Huevos revueltos, caraotas, arepitas, aguacate, queso planchado y el guiso de su elección.</span></div><span class="p">$9</span></div>
   <div class="it"><div class="t"><b>Desayuno americano</b><span class="d">Huevos fritos, tocineta, pan tostado y mermelada de la casa.</span></div><span class="p">$9</span></div>
   <div class="it"><div class="t"><b>Desayuno 212</b><span class="d">Cochino frito o lomo de cerdo, arepa, dos huevos fritos, queso blanco y aguacate.</span></div><span class="p">$16</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Panquecas</h2>
+<section id="panquecas" data-t="Panquecas">
+  <h2><span>Panquecas</span></h2>
+<div class="card">
   <div class="it sub2"><div class="t"><b>Con queso y sirope de maple</b></div><span class="p">$9</span></div>
   <div class="it sub2"><div class="t"><b>Con Nutella</b></div><span class="p">$11</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Arepas</h2>
+<section id="arepas" data-t="Arepas">
+  <h2><span>Arepas</span></h2>
+<div class="card">
   <div class="it sub2"><div class="t"><b>Carne mechada</b></div><span class="p">$6</span></div>
   <div class="it sub2"><div class="t"><b>Jamón y queso</b></div><span class="p">$5</span></div>
   <div class="it sub2"><div class="t"><b>Cochino asado</b></div><span class="p">$7</span></div>
   <div class="it sub2"><div class="t"><b>Pollo</b></div><span class="p">$6</span></div>
   <div class="it sub2"><div class="t"><b>Queso</b></div><span class="p">$5</span></div>
   <div class="it sub2"><div class="t"><b>Especial Pork Belly, con queso y aguacate</b></div><span class="p">$9</span></div>
+</div>
 </section>
 
-<section>
-  <h2>Empanadas</h2>
+<section id="empanadas" data-t="Empanadas">
+  <h2><span>Empanadas</span></h2>
+<div class="card">
   <div class="it sub2"><div class="t"><b>De mariscos</b></div><span class="p">$9</span></div>
   <div class="it sub2"><div class="t"><b>Carne mechada</b></div><span class="p">$6</span></div>
   <div class="it sub2"><div class="t"><b>Jamón y queso</b></div><span class="p">$5</span></div>
@@ -109,12 +134,26 @@ footer .orn{width:min(220px,60%);margin-bottom:12px}
   <div class="it sub2"><div class="t"><b>Queso amarillo</b></div><span class="p">$5</span></div>
   <div class="it sub2"><div class="t"><b>Cordon bleu de pollo</b></div><span class="p">$7</span></div>
   <div class="it sub2"><div class="t"><b>Cordon bleu de carne</b></div><span class="p">$7</span></div>
+</div>
 </section>
-
+</main>
 <footer>
-  <svg class="orn" viewBox="0 0 300 40" fill="none" stroke="#c99a4b" stroke-width="1.4" aria-hidden="true"><path d="M0 26H110M190 26H300M20 18H120M180 18H280"/><path d="M110 26l20-18 20 18 20-18 20 18" transform="translate(-10 2)"/><path d="M140 26l10-10 10 10-10 10z" fill="#c99a4b" stroke="none"/></svg>
+  <div class="orn" aria-hidden="true"><i></i></div>
   Nuestros precios incluyen IVA. No cobramos el 10% de servicio.
 </footer>
-</div>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll("main section")),links={};
+  [].forEach.call(document.querySelectorAll("#nav a"),function(a){links[a.getAttribute("href").slice(1)]=a});
+  if(!("IntersectionObserver" in window)){secs.forEach(function(s){s.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+  secs.forEach(function(s){io.observe(s)});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    for(var k in links)links[k].classList.toggle("on",k===e.target.id);
+    var a=links[e.target.id],n=document.getElementById("nav");if(a&&n)n.scrollTo({left:a.offsetLeft-20,behavior:"smooth"})})},{rootMargin:"-30% 0px -60% 0px"});
+  secs.forEach(function(s){spy.observe(s)});
+  if(links.inicio)links.inicio.classList.add("on");
+})();
+</script>
 </body>
 </html>
