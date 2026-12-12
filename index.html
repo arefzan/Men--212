@@ -220,6 +220,25 @@ details.sec[open]>summary::after{content:"–"}
 .save{border-radius:8px;padding:10px 16px;font-weight:500;background:var(--navy);color:var(--on-navy)}
 .save:disabled{opacity:.35}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Reservas */
+button.btn{font-family:inherit;cursor:pointer}
+.rv-bg{position:fixed;inset:0;z-index:200;background:rgba(8,10,24,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.rv-bg.on{opacity:1}
+.rv{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .3s var(--ease)}
+.rv-bg.on .rv{transform:none}
+@media(min-width:560px){.rv-bg{align-items:center}.rv{border-radius:24px}}
+.rv h3{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1}
+.rv .rv-sub{margin:6px 0 16px;color:var(--soft);font-size:14px}
+.rv label{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.rv input,.rv textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.rv textarea{min-height:70px;resize:vertical}
+.rv .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv .rv-err{min-height:18px;margin:0 0 8px;color:#c0392b;font-size:13.5px}
+.rv .rv-go{width:100%;padding:14px;border:0;border-radius:999px;background:var(--navy);color:var(--on-navy);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.rv .rv-x{width:100%;margin-top:8px;padding:11px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
+.rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
 </style>
 </head>
 <body>
@@ -277,12 +296,12 @@ const NAV_BAN=()=>navOn()?'<section class="wrap"><a class="nvb" href="/navidad" 
 function shell(){
   $("#app").innerHTML=
   '<header>'+(IMG.mesa||IMG.plato?'<div class="ph"'+bg(IMG.mesa?'mesa':'plato')+'></div>':'')+'<div class="wrap"><div class="top">'+(IMG.logo?'<img class="logo" src="'+IMG.logo+'" alt="212 Lounge &amp; Restaurant">':'<div style="font-size:72px">212</div>')+'<span class="place">Lechería · Anzoátegui</span></div>'+
-  '<div class="bottom"><nav class="links"><a class="btn main" id="res" target="_blank" rel="noopener">'+IC.wa+'Reservar</a><a class="btn" id="igl" target="_blank" rel="noopener">'+IC.ig+'@'+esc(D.ig)+'</a></nav><a class="down" href="#carta" id="godown">Ver la carta</a></div></div></header>'+
+  '<div class="bottom"><nav class="links"><button type="button" class="btn main" id="res">'+IC.wa+'Reservar</button><a class="btn" id="igl" target="_blank" rel="noopener">'+IC.ig+'@'+esc(D.ig)+'</a></nav><a class="down" href="#carta" id="godown">Ver la carta</a></div></div></header>'+
   NAV_BAN()+'<section class="wrap doors" id="carta"><h2>Nuestra carta</h2><p>¿Qué te provoca hoy?</p><div class="door-row" id="doors"></div></section>'+
   '<div class="bar"><div class="wrap"><div class="seg-row" id="segrow"></div><div id="subrow"></div></div></div>'+
   '<main class="wrap" id="content"></main>'+
   OPINION+'<footer><div class="wrap">'+(IMG.logo?'<img src="'+IMG.logo+'" alt="">':'')+'<span class="caps" style="opacity:.7">Reservaciones y eventos</span><span class="num">'+esc(waPretty())+'</span><p>@'+esc(D.ig)+'</p><p>'+esc(D.note)+'</p><p class="visit">9:00 am a 12:00 am · Av. Principal de Lechería · <a href="'+MAPS+'" target="_blank" rel="noopener">Cómo llegar</a></p><button class="admin-link" id="adm" hidden>Panel de administración</button></div></footer><div id="panel"></div>';
-  $("#res").href=waLink("Hola 212, quiero hacer una reservación.\nFecha:\nHora:\nPersonas:\nNombre:");
+  $("#res").onclick=openRes;
   $("#igl").href="https://instagram.com/"+encodeURIComponent(D.ig);
   if(location.hash==="#navidad")location.replace("/navidad");
   if(canEdit)$("#adm").hidden=false;
@@ -575,6 +594,38 @@ async function sendOp(){
   }catch(err){btn.disabled=false;btn.textContent="Enviar opinión";msg.textContent="No se pudo enviar. Revisa tu conexión e intenta de nuevo."}
 }
 
+function openRes(){
+  if($(".rv-bg"))return;
+  const hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
+  const bg=document.createElement("div");bg.className="rv-bg";
+  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
+   '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
+   '<div class="rv-row"><label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<input id="rv-h" type="time"></label></div>'+
+   '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
+   '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
+   '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
+   '<p class="rv-nota">Tu reserva no queda confirmada hasta que te respondamos por WhatsApp.</p></form>';
+  document.body.appendChild(bg);document.body.style.overflow="hidden";requestAnimationFrame(()=>bg.classList.add("on"));
+  const cerrar=()=>{bg.remove();document.body.style.overflow="";document.removeEventListener("keydown",key)};
+  const key=e=>{if(e.key==="Escape")cerrar()};document.addEventListener("keydown",key);
+  bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-x").onclick=cerrar;
+  const f=bg.querySelector("form");
+  f.onsubmit=e=>{e.preventDefault();
+    const n=$("#rv-n",f).value.trim(),d=$("#rv-f",f).value,h=$("#rv-h",f).value,p=parseInt($("#rv-p",f).value,10),c=$("#rv-c",f).value.trim(),er=$("#rv-e",f);
+    if(!n)return void(er.textContent="Escribe tu nombre.");
+    if(!d||d<hoy)return void(er.textContent="Elige una fecha desde hoy.");
+    if(!h)return void(er.textContent="Elige la hora.");
+    if(!p||p<1)return void(er.textContent="Indica cuántas personas.");
+    er.textContent="";const [hh,mm]=h.split(":").map(Number),hora=((hh%12)||12)+":"+String(mm).padStart(2,"0")+" "+(hh<12?"am":"pm");
+    const fecha=new Date(d+"T12:00:00").toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const msg="Hola 212, quiero solicitar una reservación:\n\n• Nombre: "+n+"\n• Fecha: "+fecha+"\n• Hora: "+hora+"\n• Personas: "+p+(c?"\n• Comentarios: "+c:"")+"\n\nQuedo atento a su confirmación. ¡Gracias!";
+    const url=waLink(msg);
+    f.innerHTML='<div class="rv-ok"><h3>¡Casi listo!</h3><p class="rv-sub">Se abrió WhatsApp con tu solicitud. <b>Envía el mensaje</b> para que lo recibamos; te confirmamos por ahí si hay disponibilidad.</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div><button type="button" class="rv-x">Cerrar</button>';
+    f.querySelector(".rv-x").onclick=cerrar;
+    window.open(url,"_blank");
+  };
+  setTimeout(()=>{const n=$("#rv-n",f);if(n)n.focus()},320);
+}
 shell();render();jumpEsp();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 (async()=>{
