@@ -248,9 +248,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv .rc-g button{aspect-ratio:1;min-width:0;border:0;border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .rv .rc-g button:disabled{opacity:.25;cursor:default}
 .rv .rc-g button.on{background:var(--navy);color:var(--on-navy)}
-.rv .rc-g button.x{background:rgba(192,57,43,.14);color:#c0392b;text-decoration:line-through}
-.rv .rv-cm{margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(192,57,43,.1);color:var(--ink);font-size:13.5px;line-height:1.4}
-.rv .rv-aviso{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(192,57,43,.1);color:var(--ink);font-size:13.5px;line-height:1.4}
+.rv .rc-g button.x{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
+.rv .rv-cm{margin:-4px 0 12px;padding:0 4px;color:var(--soft);font-size:13px;line-height:1.4;text-align:center}
 .rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
 .rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
 </style>
@@ -616,9 +615,8 @@ const HORAS_RV=(()=>{let o="";for(let m=9*60;m<=22*60;m+=30){const hh=Math.floor
 function openRes(){
   if($(".rv-bg"))return;
   const hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
-  const bloq=(D.sinReserva||[]).filter(d=>d>=hoy).sort();
   const bg=document.createElement("div");bg.className="rv-bg";
-  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+(bloq.length?'<p class="rv-aviso"><b>Lo sentimos, estos días no tenemos reservas:</b> '+esc(bloq.map(d=>new Date(d+'T12:00:00').toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'})).join(' · '))+'</p>':'')+
+  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
    '<div class="rv-l">Fecha</div><div class="rv-cal" id="rv-cal"></div><p class="rv-cm" id="rv-cm" role="alert" hidden></p><input type="hidden" id="rv-f"><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
