@@ -237,6 +237,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv .rv-err{min-height:18px;margin:0 0 8px;color:#c0392b;font-size:13.5px}
 .rv .rv-go{width:100%;padding:14px;border:0;border-radius:999px;background:var(--navy);color:var(--on-navy);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .rv .rv-x{width:100%;margin-top:8px;padding:11px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.rv .rv-aviso{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(192,57,43,.1);color:var(--ink);font-size:13.5px;line-height:1.4}
 .rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
 .rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
 </style>
@@ -602,8 +603,9 @@ const HORAS_RV=(()=>{let o="";for(let m=9*60;m<=22*60;m+=30){const hh=Math.floor
 function openRes(){
   if($(".rv-bg"))return;
   const hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
+  const bloq=(D.sinReserva||[]).filter(d=>d>=hoy).sort();
   const bg=document.createElement("div");bg.className="rv-bg";
-  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
+  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+(bloq.length?'<p class="rv-aviso"><b>Lo sentimos, estos días no tenemos reservas:</b> '+esc(bloq.map(d=>new Date(d+'T12:00:00').toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'})).join(' · '))+'</p>':'')+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
    '<label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
@@ -611,7 +613,11 @@ function openRes(){
    '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
    '<p class="rv-nota">Tu reserva no queda confirmada hasta que te respondamos por WhatsApp.</p></form>';
   document.body.appendChild(bg);document.body.style.overflow="hidden";requestAnimationFrame(()=>bg.classList.add("on"));
-  const cerrar=()=>{bg.remove();document.body.style.overflow="";document.removeEventListener("keydown",key)};
+  let porAtras=false;
+  const alAtras=()=>{if(bg.isConnected){porAtras=true;cerrar()}};
+  try{history.pushState({rv:1},"")}catch(_){}
+  window.addEventListener("popstate",alAtras);
+  const cerrar=()=>{bg.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);window.removeEventListener("popstate",alAtras);if(!porAtras){try{if(history.state&&history.state.rv)history.back()}catch(_){}}};
   const key=e=>{if(e.key==="Escape")cerrar()};document.addEventListener("keydown",key);
   bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-x").onclick=cerrar;
   const f=bg.querySelector("form");
