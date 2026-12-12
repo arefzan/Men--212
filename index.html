@@ -250,6 +250,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv .rc-g button.on{background:var(--navy);color:var(--on-navy)}
 .rv .rc-g button.x{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
 .rv .rv-cm{margin:-4px 0 12px;padding:0 4px;color:var(--soft);font-size:13px;line-height:1.4;text-align:center}
+.rv .rv-conf{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:var(--chip);border:1px solid var(--rule);color:var(--ink);font-size:13.5px;line-height:1.45}
 .rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
 .rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
 </style>
@@ -621,8 +622,8 @@ function openRes(){
    '<div class="rv-l">Fecha</div><div class="rv-cal" id="rv-cal"></div><p class="rv-cm" id="rv-cm" role="alert" hidden></p><input type="hidden" id="rv-f"><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
    '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
-   '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
-   '<p class="rv-nota">Tu reserva no queda confirmada hasta que te respondamos por WhatsApp.</p></form>';
+   '<p class="rv-err" id="rv-e" role="alert"></p><p class="rv-conf"><b>Importante:</b> tu reserva queda <b>confirmada solo cuando el restaurante responda tu solicitud por WhatsApp</b>. Hasta entonces es una solicitud.</p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
+   '</form>';
   document.body.appendChild(bg);document.body.style.overflow="hidden";requestAnimationFrame(()=>bg.classList.add("on"));
   let porAtras=false;
   const alAtras=()=>{if(bg.isConnected){porAtras=true;cerrar()}};
@@ -658,9 +659,9 @@ function openRes(){
     if(!p||p<1)return void(er.textContent="Indica cuántas personas.");
     er.textContent="";const [hh,mm]=h.split(":").map(Number),hora=((hh%12)||12)+":"+String(mm).padStart(2,"0")+" "+(hh<12?"am":"pm");
     const fecha=new Date(d+"T12:00:00").toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    const msg="Hola 212, quiero solicitar una reservación:\n\n• Nombre: "+n+"\n• Fecha: "+fecha+"\n• Hora: "+hora+"\n• Personas: "+p+(c?"\n• Comentarios: "+c:"")+"\n\nQuedo atento a su confirmación. ¡Gracias!";
+    const msg="Hola 212, quiero solicitar una reservación:\n\n• Nombre: "+n+"\n• Fecha: "+fecha+"\n• Hora: "+hora+"\n• Personas: "+p+(c?"\n• Comentarios: "+c:"")+"\n\nEntiendo que mi reserva queda confirmada solo cuando ustedes respondan esta solicitud por WhatsApp. ¡Gracias!";
     const url=waLink(msg);
-    f.innerHTML='<div class="rv-ok"><h3>¡Casi listo!</h3><p class="rv-sub">Se abrió WhatsApp con tu solicitud. <b>Envía el mensaje</b> para que lo recibamos; te confirmamos por ahí si hay disponibilidad.</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div><button type="button" class="rv-x">Cerrar</button>';
+    f.innerHTML='<div class="rv-ok"><h3>¡Casi listo!</h3><p class="rv-sub">Se abrió WhatsApp con tu solicitud. <b>Envía el mensaje</b> para que lo recibamos. Tu reserva queda <b>confirmada solo cuando el restaurante te responda por WhatsApp</b>.</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div><button type="button" class="rv-x">Cerrar</button>';
     f.querySelector(".rv-x").onclick=cerrar;
     window.open(url,"_blank");
   };
