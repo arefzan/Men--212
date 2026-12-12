@@ -231,10 +231,9 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv h3{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1}
 .rv .rv-sub{margin:6px 0 16px;color:var(--soft);font-size:14px}
 .rv label{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.rv input,.rv textarea,.rv select{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
-.rv select{appearance:none;-webkit-appearance:none}
+.rv input,.rv textarea,.rv select{display:block;width:100%;min-width:0;margin-top:5px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.rv select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round'><path d='M1 1l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
 .rv textarea{min-height:70px;resize:vertical}
-.rv .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rv .rv-err{min-height:18px;margin:0 0 8px;color:#c0392b;font-size:13.5px}
 .rv .rv-go{width:100%;padding:14px;border:0;border-radius:999px;background:var(--navy);color:var(--on-navy);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .rv .rv-x{width:100%;margin-top:8px;padding:11px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
@@ -297,12 +296,12 @@ const NAV_BAN=()=>navOn()?'<section class="wrap"><a class="nvb" href="/navidad" 
 function shell(){
   $("#app").innerHTML=
   '<header>'+(IMG.mesa||IMG.plato?'<div class="ph"'+bg(IMG.mesa?'mesa':'plato')+'></div>':'')+'<div class="wrap"><div class="top">'+(IMG.logo?'<img class="logo" src="'+IMG.logo+'" alt="212 Lounge &amp; Restaurant">':'<div style="font-size:72px">212</div>')+'<span class="place">Lechería · Anzoátegui</span></div>'+
-  '<div class="bottom"><nav class="links"><button type="button" class="btn main" id="res">'+IC.wa+'Reservar</button><a class="btn" id="igl" target="_blank" rel="noopener">'+IC.ig+'@'+esc(D.ig)+'</a></nav><a class="down" href="#carta" id="godown">Ver la carta</a></div></div></header>'+
+  '<div class="bottom"><nav class="links"><button type="button" class="btn main" id="res">'+IC.wa+'Reservar</button><a class="btn" id="wsp" target="_blank" rel="noopener">'+IC.wa+'Escríbenos</a><a class="btn" id="igl" target="_blank" rel="noopener">'+IC.ig+'@'+esc(D.ig)+'</a></nav><a class="down" href="#carta" id="godown">Ver la carta</a></div></div></header>'+
   NAV_BAN()+'<section class="wrap doors" id="carta"><h2>Nuestra carta</h2><p>¿Qué te provoca hoy?</p><div class="door-row" id="doors"></div></section>'+
   '<div class="bar"><div class="wrap"><div class="seg-row" id="segrow"></div><div id="subrow"></div></div></div>'+
   '<main class="wrap" id="content"></main>'+
   OPINION+'<footer><div class="wrap">'+(IMG.logo?'<img src="'+IMG.logo+'" alt="">':'')+'<span class="caps" style="opacity:.7">Reservaciones y eventos</span><span class="num">'+esc(waPretty())+'</span><p>@'+esc(D.ig)+'</p><p>'+esc(D.note)+'</p><p class="visit">9:00 am a 12:00 am · Av. Principal de Lechería · <a href="'+MAPS+'" target="_blank" rel="noopener">Cómo llegar</a></p><button class="admin-link" id="adm" hidden>Panel de administración</button></div></footer><div id="panel"></div>';
-  $("#res").onclick=openRes;
+  $("#res").onclick=openRes;$("#wsp").href=waLink("Hola 212, quisiera hacer una consulta.");
   $("#igl").href="https://instagram.com/"+encodeURIComponent(D.ig);
   if(location.hash==="#navidad")location.replace("/navidad");
   if(canEdit)$("#adm").hidden=false;
@@ -602,7 +601,7 @@ function openRes(){
   const bg=document.createElement("div");bg.className="rv-bg";
   bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
-   '<div class="rv-row"><label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label></div>'+
+   '<label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
    '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
    '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
