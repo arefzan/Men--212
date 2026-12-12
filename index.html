@@ -231,7 +231,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv h3{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1}
 .rv .rv-sub{margin:6px 0 16px;color:var(--soft);font-size:14px}
 .rv label{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.rv input,.rv textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.rv input,.rv textarea,.rv select{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.rv select{appearance:none;-webkit-appearance:none}
 .rv textarea{min-height:70px;resize:vertical}
 .rv .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rv .rv-err{min-height:18px;margin:0 0 8px;color:#c0392b;font-size:13.5px}
@@ -594,13 +595,14 @@ async function sendOp(){
   }catch(err){btn.disabled=false;btn.textContent="Enviar opinión";msg.textContent="No se pudo enviar. Revisa tu conexión e intenta de nuevo."}
 }
 
+const HORAS_RV=(()=>{let o="";for(let m=9*60;m<=22*60;m+=30){const hh=Math.floor(m/60),mm=m%60;o+='<option value="'+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+'">'+((hh%12)||12)+":"+String(mm).padStart(2,"0")+" "+(hh<12?"am":"pm")+"</option>"}return o})();
 function openRes(){
   if($(".rv-bg"))return;
   const hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
   const bg=document.createElement("div");bg.className="rv-bg";
   bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
-   '<div class="rv-row"><label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<input id="rv-h" type="time"></label></div>'+
+   '<div class="rv-row"><label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label></div>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
    '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
    '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
