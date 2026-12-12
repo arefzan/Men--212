@@ -237,6 +237,19 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv .rv-err{min-height:18px;margin:0 0 8px;color:#c0392b;font-size:13.5px}
 .rv .rv-go{width:100%;padding:14px;border:0;border-radius:999px;background:var(--navy);color:var(--on-navy);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .rv .rv-x{width:100%;margin-top:8px;padding:11px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.rv .rv-l{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.rv .rv-cal{margin:0 0 12px;padding:10px;border:1px solid var(--rule);border-radius:16px;background:var(--chip)}
+.rv .rc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rv .rc-h b::first-letter{text-transform:uppercase}
+.rv .rc-h button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.rv .rc-h button:disabled{opacity:.25}
+.rv .rc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.rv .rc-g i{font-style:normal;font-size:11px;color:var(--soft);padding:2px 0}
+.rv .rc-g button{aspect-ratio:1;min-width:0;border:0;border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.rv .rc-g button:disabled{opacity:.25;cursor:default}
+.rv .rc-g button.on{background:var(--navy);color:var(--on-navy)}
+.rv .rc-g button.x{background:rgba(192,57,43,.14);color:#c0392b;text-decoration:line-through}
+.rv .rv-cm{margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(192,57,43,.1);color:var(--ink);font-size:13.5px;line-height:1.4}
 .rv .rv-aviso{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(192,57,43,.1);color:var(--ink);font-size:13.5px;line-height:1.4}
 .rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
 .rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
@@ -607,7 +620,7 @@ function openRes(){
   const bg=document.createElement("div");bg.className="rv-bg";
   bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+(bloq.length?'<p class="rv-aviso"><b>Lo sentimos, estos días no tenemos reservas:</b> '+esc(bloq.map(d=>new Date(d+'T12:00:00').toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'})).join(' · '))+'</p>':'')+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
-   '<label>Fecha<input id="rv-f" type="date" min="'+hoy+'" value=""></label><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
+   '<div class="rv-l">Fecha</div><div class="rv-cal" id="rv-cal"></div><p class="rv-cm" id="rv-cm" role="alert" hidden></p><input type="hidden" id="rv-f"><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
    '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
    '<p class="rv-err" id="rv-e" role="alert"></p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
@@ -622,11 +635,26 @@ function openRes(){
   bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-x").onclick=cerrar;
   const f=bg.querySelector("form");
   const MSG_CERR="Ese día no tenemos reservas disponibles. Elige otra fecha.",cerr=d=>(D.sinReserva||[]).includes(d);
-  $("#rv-f",f).onchange=e=>{$("#rv-e",f).textContent=cerr(e.target.value)?MSG_CERR:""};
+  const cal=$("#rv-cal",f),fi=$("#rv-f",f),cm=$("#rv-cm",f),pad=n=>String(n).padStart(2,"0");let vm=new Date(hoy+"T12:00:00");vm.setDate(1);
+  const bonito=d=>new Date(d+"T12:00:00").toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long"});
+  function pintar(){
+    const y=vm.getFullYear(),m=vm.getMonth(),ini=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),mes=vm.toLocaleDateString("es-VE",{month:"long",year:"numeric"});
+    let h='<div class="rc-h"><button type="button" data-m="-1" aria-label="Mes anterior"'+(y+"-"+pad(m+1)<=hoy.slice(0,7)?" disabled":"")+'>‹</button><b>'+esc(mes)+'</b><button type="button" data-m="1" aria-label="Mes siguiente">›</button></div><div class="rc-g">'+["L","M","M","J","V","S","D"].map(x=>"<i>"+x+"</i>").join("");
+    for(let i=0;i<ini;i++)h+="<span></span>";
+    for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),pas=k<hoy;h+='<button type="button" data-d="'+k+'" class="'+(cerr(k)?"x ":"")+(fi.value===k?"on":"")+'"'+(pas?" disabled":"")+">"+d+"</button>"}
+    cal.innerHTML=h+"</div>";
+  }
+  cal.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.dataset.m){vm.setMonth(vm.getMonth()+Number(b.dataset.m));pintar();return}
+    const d=b.dataset.d;if(!d)return;$("#rv-e",f).textContent="";
+    if(cerr(d)){fi.value="";cm.textContent="Lo sentimos, el "+bonito(d)+" no tenemos reservas disponibles. Elige otro día.";cm.hidden=false;pintar();return}
+    fi.value=d;cm.hidden=true;pintar();
+  };
+  pintar();
   f.onsubmit=e=>{e.preventDefault();
     const n=$("#rv-n",f).value.trim(),d=$("#rv-f",f).value,h=$("#rv-h",f).value,p=parseInt($("#rv-p",f).value,10),c=$("#rv-c",f).value.trim(),er=$("#rv-e",f);
     if(!n)return void(er.textContent="Escribe tu nombre.");
-    if(!d||d<hoy)return void(er.textContent="Elige una fecha desde hoy.");
+    if(!d||d<hoy)return void(er.textContent="Elige un día en el calendario.");
     if(cerr(d))return void(er.textContent=MSG_CERR);
     if(!h)return void(er.textContent="Elige la hora.");
     if(!p||p<1)return void(er.textContent="Indica cuántas personas.");
