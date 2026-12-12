@@ -223,9 +223,13 @@ details.sec[open]>summary::after{content:"–"}
 
 /* Reservas */
 button.btn{font-family:inherit;cursor:pointer}
-.rv-bg{position:fixed;inset:0;z-index:200;background:rgba(8,10,24,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.rv-bg{position:fixed;inset:0;overscroll-behavior:contain;z-index:200;background:rgba(8,10,24,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
 .rv-bg.on{opacity:1}
-.rv{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .3s var(--ease)}
+.rv{width:100%;max-width:520px;display:flex;flex-direction:column;max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px - env(safe-area-inset-top,0px));overflow:hidden;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:0;transform:translateY(30px);transition:transform .3s var(--ease)}
+.rv .rv-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 6px}
+.rv .rv-cl{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font-size:16px;cursor:pointer}
+.rv .rv-bd{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 20px 8px}
+.rv .rv-ft{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);background:var(--bg)}
 .rv-bg.on .rv{transform:none}
 @media(min-width:560px){.rv-bg{align-items:center}.rv{border-radius:24px}}
 .rv h3{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1}
@@ -249,8 +253,9 @@ button.btn{font-family:inherit;cursor:pointer}
 .rv .rc-g button:disabled{opacity:.25;cursor:default}
 .rv .rc-g button.on{background:var(--navy);color:var(--on-navy)}
 .rv .rc-g button.x{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
-.rv .rv-cm{margin:-4px 0 12px;padding:0 4px;color:var(--soft);font-size:13px;line-height:1.4;text-align:center}
-.rv .rv-conf{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:var(--chip);border:1px solid var(--rule);color:var(--ink);font-size:13.5px;line-height:1.45}
+.rv .rv-cm{margin:-4px 0 12px;padding:0 4px;color:var(--soft);font-size:13px;line-height:1.45;text-align:center}
+.rv .rv-cm b{color:var(--ink);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.rv .rv-conf{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--rule);color:var(--ink);font-size:12.5px;line-height:1.4}
 .rv .rv-nota{margin:12px 0 0;color:var(--soft);font-size:12.5px;text-align:center}
 .rv .rv-ok a{display:block;margin-top:14px;padding:13px;border-radius:999px;background:var(--navy);color:var(--on-navy);text-align:center;text-decoration:none;font-weight:500}
 </style>
@@ -419,7 +424,7 @@ function drawPanel(status,cls){
   h+='<div class="card" id="stats">'+statsHtml+'</div>';
   h+='<div class="card"><h3>Fotos</h3><div class="fotos">'+FOTOS.map(([k,l])=>{const u=(E.photos&&E.photos[k])||BASE[k]||'';return '<div class="foto"><div class="th'+(k==='logo'?' lg':'')+'"'+(u?' style="background-image:url('+u+')"':'')+'></div><span>'+l+'</span><label class="sm">'+(upKey===k?'Subiendo…':'Cambiar foto')+'<input type="file" accept="image/*" data-photo="'+k+'"></label></div>'}).join('')+'</div></div>';h+='<div class="card"><h3>Datos del local</h3><label class="field">WhatsApp de reservas (con código de país)<input id="e-wa" value="'+esc(E.wa)+'" inputmode="tel"></label><label class="field">Instagram (sin @)<input id="e-ig" value="'+esc(E.ig)+'"></label><label class="field">Nota al pie<input id="e-note" value="'+esc(E.note)+'"></label></div>';
   {const hP=new Date(Date.now()-4*36e5).toISOString().slice(0,10),bl=(E.sinReserva||[]).filter(d=>d>=hP).sort(),fm=d=>new Date(d+'T12:00:00').toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'});
-   h+='<div class="card"><h3>Días sin reservas</h3><p class="status">Los días que bloquees no se pueden elegir en el formulario de reservas. Para un solo día, deja «Hasta» vacío.</p><label class="field">Desde<input id="e-bd1" type="date" min="'+hP+'"></label><label class="field">Hasta (opcional)<input id="e-bd2" type="date" min="'+hP+'"></label><div class="acts"><button class="sm" data-act="bloq">Bloquear</button></div>'+(bl.length?'<div class="acts" style="flex-wrap:wrap;margin-top:10px">'+bl.map(d=>'<button class="sm" data-act="desb" data-i="'+d+'">'+esc(fm(d))+' ✕</button>').join('')+'</div><p class="status">Toca un día para volver a abrirlo.</p>':'<p class="status">No hay días bloqueados.</p>')+'</div>'}
+   h+='<div class="card"><h3>Días completos (sold out)</h3><p class="status">Los días que marques aparecen tachados y los clientes ven que ya tenemos las reservas completas. Para un solo día, deja «Hasta» vacío.</p><label class="field">Desde<input id="e-bd1" type="date" min="'+hP+'"></label><label class="field">Hasta (opcional)<input id="e-bd2" type="date" min="'+hP+'"></label><div class="acts"><button class="sm" data-act="bloq">Marcar como completo</button></div>'+(bl.length?'<div class="acts" style="flex-wrap:wrap;margin-top:10px">'+bl.map(d=>'<button class="sm" data-act="desb" data-i="'+d+'">'+esc(fm(d))+' ✕</button>').join('')+'</div><p class="status">Toca un día para volver a abrirlo.</p>':'<p class="status">No hay días marcados.</p>')+'</div>'}
   E.sections.forEach((s,si)=>{
     h+='<details class="sec" data-s="'+si+'"'+(open.has(String(si))?' open':'')+'><summary>'+esc(s.name)+'</summary>';
     s.cats.forEach((c,ci)=>{
@@ -617,12 +622,12 @@ function openRes(){
   if($(".rv-bg"))return;
   const hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
   const bg=document.createElement("div");bg.className="rv-bg";
-  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><h3>Reservar mesa</h3><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
+  bg.innerHTML='<form class="rv" novalidate role="dialog" aria-modal="true" aria-label="Reservar"><div class="rv-hd"><h3>Reservar mesa</h3><button type="button" class="rv-cl" aria-label="Cerrar">✕</button></div><div class="rv-bd"><p class="rv-sub">Llena los datos y te abrimos WhatsApp con tu solicitud lista para enviar.</p>'+
    '<label>Nombre<input id="rv-n" autocomplete="name" placeholder="Tu nombre" maxlength="60"></label>'+
    '<div class="rv-l">Fecha</div><div class="rv-cal" id="rv-cal"></div><p class="rv-cm" id="rv-cm" role="alert" hidden></p><input type="hidden" id="rv-f"><label>Hora<select id="rv-h"><option value="">Elige</option>'+HORAS_RV+'</select></label>'+
    '<label>Personas<input id="rv-p" type="number" inputmode="numeric" min="1" max="160" placeholder="Ej. 4"></label>'+
    '<label>Comentarios (opcional)<textarea id="rv-c" maxlength="300" placeholder="Cumpleaños, terraza, silla de bebé…"></textarea></label>'+
-   '<p class="rv-err" id="rv-e" role="alert"></p><p class="rv-conf"><b>Importante:</b> tu reserva queda <b>confirmada solo cuando el restaurante responda tu solicitud por WhatsApp</b>. Hasta entonces es una solicitud.</p><button type="submit" class="rv-go">Enviar por WhatsApp</button><button type="button" class="rv-x">Cancelar</button>'+
+   '<p class="rv-err" id="rv-e" role="alert"></p></div><div class="rv-ft"><p class="rv-conf"><b>Importante:</b> tu reserva queda <b>confirmada solo cuando el restaurante responda tu solicitud por WhatsApp</b>. Hasta entonces es una solicitud.</p><button type="submit" class="rv-go">Enviar por WhatsApp</button></div>'+
    '</form>';
   document.body.appendChild(bg);document.body.style.overflow="hidden";requestAnimationFrame(()=>bg.classList.add("on"));
   let porAtras=false;
@@ -631,9 +636,9 @@ function openRes(){
   window.addEventListener("popstate",alAtras);
   const cerrar=()=>{bg.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);window.removeEventListener("popstate",alAtras);if(!porAtras){try{if(history.state&&history.state.rv)history.back()}catch(_){}}};
   const key=e=>{if(e.key==="Escape")cerrar()};document.addEventListener("keydown",key);
-  bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-x").onclick=cerrar;
+  bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-cl").onclick=cerrar;
   const f=bg.querySelector("form");
-  const MSG_CERR="Ese día no tenemos reservas disponibles. Elige otra fecha.",cerr=d=>(D.sinReserva||[]).includes(d);
+  const MSG_CERR="Ese día ya tenemos las reservas completas. Elige otro día.",cerr=d=>(D.sinReserva||[]).includes(d);
   const cal=$("#rv-cal",f),fi=$("#rv-f",f),cm=$("#rv-cm",f),pad=n=>String(n).padStart(2,"0");let vm=new Date(hoy+"T12:00:00");vm.setDate(1);
   const bonito=d=>new Date(d+"T12:00:00").toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long"});
   function pintar(){
@@ -646,7 +651,7 @@ function openRes(){
   cal.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     if(b.dataset.m){vm.setMonth(vm.getMonth()+Number(b.dataset.m));pintar();return}
     const d=b.dataset.d;if(!d)return;$("#rv-e",f).textContent="";
-    if(cerr(d)){fi.value="";cm.textContent="Lo sentimos, el "+bonito(d)+" no tenemos reservas disponibles. Elige otro día.";cm.hidden=false;pintar();return}
+    if(cerr(d)){fi.value="";cm.innerHTML="<b>Sold out</b> · El "+esc(bonito(d))+" ya tenemos todas las reservas completas. Elige otro día, con gusto te esperamos.";cm.hidden=false;pintar();return}
     fi.value=d;cm.hidden=true;pintar();
   };
   pintar();
@@ -661,11 +666,10 @@ function openRes(){
     const fecha=new Date(d+"T12:00:00").toLocaleDateString("es-VE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
     const msg="Hola 212, quiero solicitar una reservación:\n\n• Nombre: "+n+"\n• Fecha: "+fecha+"\n• Hora: "+hora+"\n• Personas: "+p+(c?"\n• Comentarios: "+c:"")+"\n\nEntiendo que mi reserva queda confirmada solo cuando ustedes respondan esta solicitud por WhatsApp. ¡Gracias!";
     const url=waLink(msg);
-    f.innerHTML='<div class="rv-ok"><h3>¡Casi listo!</h3><p class="rv-sub">Se abrió WhatsApp con tu solicitud. <b>Envía el mensaje</b> para que lo recibamos. Tu reserva queda <b>confirmada solo cuando el restaurante te responda por WhatsApp</b>.</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div><button type="button" class="rv-x">Cerrar</button>';
-    f.querySelector(".rv-x").onclick=cerrar;
+    f.innerHTML='<div class="rv-hd"><h3>¡Casi listo!</h3><button type="button" class="rv-cl" aria-label="Cerrar">✕</button></div><div class="rv-bd rv-ok"><p class="rv-sub">Se abrió WhatsApp con tu solicitud. <b>Envía el mensaje</b> para que lo recibamos. Tu reserva queda <b>confirmada solo cuando el restaurante te responda por WhatsApp</b>.</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div><div class="rv-ft"><button type="button" class="rv-x">Cerrar</button></div>';
+    f.querySelector(".rv-x").onclick=cerrar;f.querySelector(".rv-cl").onclick=cerrar;
     window.open(url,"_blank");
   };
-  setTimeout(()=>{const n=$("#rv-n",f);if(n)n.focus()},320);
 }
 shell();render();jumpEsp();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
