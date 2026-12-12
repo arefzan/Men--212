@@ -404,6 +404,8 @@ function drawPanel(status,cls){
   {const off=!!E.navidad_off,su=siteUrl(E);h+='<div class="card"><h3>Menú Navideño</h3><p class="status">'+(off?'Apagado: la tarjeta ya no sale en el menú y el link muestra que el menú terminó.':'Encendido: aparece la tarjeta en el menú y el link funciona. Se apaga solo el 1 de enero.')+'</p><p class="status">Link para enviar: <b>'+esc(su.replace(/^https?:\/\//,''))+'/navidad</b></p><button class="sm" data-act="navtog">'+(off?'Volver a encender el menú navideño':'Apagar el menú navideño')+'</button><p class="status">Después de tocar el botón, pulsa "Guardar y publicar".</p></div>'}
   h+='<div class="card" id="stats">'+statsHtml+'</div>';
   h+='<div class="card"><h3>Fotos</h3><div class="fotos">'+FOTOS.map(([k,l])=>{const u=(E.photos&&E.photos[k])||BASE[k]||'';return '<div class="foto"><div class="th'+(k==='logo'?' lg':'')+'"'+(u?' style="background-image:url('+u+')"':'')+'></div><span>'+l+'</span><label class="sm">'+(upKey===k?'Subiendo…':'Cambiar foto')+'<input type="file" accept="image/*" data-photo="'+k+'"></label></div>'}).join('')+'</div></div>';h+='<div class="card"><h3>Datos del local</h3><label class="field">WhatsApp de reservas (con código de país)<input id="e-wa" value="'+esc(E.wa)+'" inputmode="tel"></label><label class="field">Instagram (sin @)<input id="e-ig" value="'+esc(E.ig)+'"></label><label class="field">Nota al pie<input id="e-note" value="'+esc(E.note)+'"></label></div>';
+  {const hP=new Date(Date.now()-4*36e5).toISOString().slice(0,10),bl=(E.sinReserva||[]).filter(d=>d>=hP).sort(),fm=d=>new Date(d+'T12:00:00').toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'});
+   h+='<div class="card"><h3>Días sin reservas</h3><p class="status">Los días que bloquees no se pueden elegir en el formulario de reservas. Para un solo día, deja «Hasta» vacío.</p><label class="field">Desde<input id="e-bd1" type="date" min="'+hP+'"></label><label class="field">Hasta (opcional)<input id="e-bd2" type="date" min="'+hP+'"></label><div class="acts"><button class="sm" data-act="bloq">Bloquear</button></div>'+(bl.length?'<div class="acts" style="flex-wrap:wrap;margin-top:10px">'+bl.map(d=>'<button class="sm" data-act="desb" data-i="'+d+'">'+esc(fm(d))+' ✕</button>').join('')+'</div><p class="status">Toca un día para volver a abrirlo.</p>':'<p class="status">No hay días bloqueados.</p>')+'</div>'}
   E.sections.forEach((s,si)=>{
     h+='<details class="sec" data-s="'+si+'"'+(open.has(String(si))?' open':'')+'><summary>'+esc(s.name)+'</summary>';
     s.cats.forEach((c,ci)=>{
@@ -462,6 +464,8 @@ document.addEventListener("click",async e=>{
   const act=t.dataset.act,id=t.dataset.i;
   if(act==="top"||act==="up"||act==="down"){const r=at(id),a=r.cat.items,i=r.i,j=act==="top"?0:act==="up"?i-1:i+1;if(j<0||j>=a.length||j===i)return;const [it]=a.splice(i,1);a.splice(j,0,it);delArm=null;mark();drawPanel();return}
   if(act==="ctop"||act==="cup"||act==="cdown"){const [a,i]=id.split("-").map(Number),arr=E.sections[a].cats,j=act==="ctop"?0:act==="cup"?i-1:i+1;if(j<0||j>=arr.length||j===i)return;const [c]=arr.splice(i,1);arr.splice(j,0,c);delArm=null;mark();drawPanel();return}
+  if(act==="bloq"){const a=$("#e-bd1").value,b=$("#e-bd2").value||a;if(!a||b<a){drawPanel("Elige el día (o el rango) que quieres bloquear.","err");return}const set=new Set(E.sinReserva||[]);for(let d=new Date(a+"T12:00:00"),n=0;n<62&&d.toISOString().slice(0,10)<=b;n++,d.setDate(d.getDate()+1))set.add(d.toISOString().slice(0,10));E.sinReserva=[...set].sort();mark();drawPanel();return}
+  if(act==="desb"){E.sinReserva=(E.sinReserva||[]).filter(d=>d!==id);if(!E.sinReserva.length)delete E.sinReserva;mark();drawPanel();return}
   if(act==="navtog"){if(E.navidad_off)delete E.navidad_off;else E.navidad_off=true;mark();drawPanel();return}
   if(act==="top1"){const r=at(id);if(r.it.top)delete r.it.top;else r.it.top=true;E.topDate=new Date().toISOString().slice(0,10);mark();drawPanel();return}
   if(act==="hide"){const r=at(id);if(r.it.x)delete r.it.x;else r.it.x=true;mark();drawPanel();return}
@@ -611,10 +615,13 @@ function openRes(){
   const key=e=>{if(e.key==="Escape")cerrar()};document.addEventListener("keydown",key);
   bg.addEventListener("click",e=>{if(e.target===bg)cerrar()});bg.querySelector(".rv-x").onclick=cerrar;
   const f=bg.querySelector("form");
+  const MSG_CERR="Ese día no tenemos reservas disponibles. Elige otra fecha.",cerr=d=>(D.sinReserva||[]).includes(d);
+  $("#rv-f",f).onchange=e=>{$("#rv-e",f).textContent=cerr(e.target.value)?MSG_CERR:""};
   f.onsubmit=e=>{e.preventDefault();
     const n=$("#rv-n",f).value.trim(),d=$("#rv-f",f).value,h=$("#rv-h",f).value,p=parseInt($("#rv-p",f).value,10),c=$("#rv-c",f).value.trim(),er=$("#rv-e",f);
     if(!n)return void(er.textContent="Escribe tu nombre.");
     if(!d||d<hoy)return void(er.textContent="Elige una fecha desde hoy.");
+    if(cerr(d))return void(er.textContent=MSG_CERR);
     if(!h)return void(er.textContent="Elige la hora.");
     if(!p||p<1)return void(er.textContent="Indica cuántas personas.");
     er.textContent="";const [hh,mm]=h.split(":").map(Number),hora=((hh%12)||12)+":"+String(mm).padStart(2,"0")+" "+(hh<12?"am":"pm");
