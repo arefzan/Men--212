@@ -679,7 +679,9 @@ function openRes(){
   const GR=[["Mañana",540,690],["Almuerzo",720,930],["Tarde y noche",960,1320]];
   function horas(){
     if(H!==null&&F===hoy&&H<minAhora+30)H=null;
-    $("#rv-hs",f).innerHTML=GR.map(g=>{let b="";for(let m=g[1];m<=g[2];m+=30){const off=F===hoy&&m<minAhora+30;b+='<button type="button" class="ch'+(H===m?" on":"")+'" data-h="'+m+'"'+(off?" disabled":"")+">"+fmtH(m)+"</button>"}return '<div class="rv-g">'+g[0]+'</div><div class="rv-hg">'+b+"</div>"}).join("");
+    let o='<option value="">Elige la hora</option>';
+    GR.forEach(g=>{o+='<optgroup label="'+g[0]+'">';for(let m=g[1];m<=g[2];m+=30){const off=F===hoy&&m<minAhora+30;o+='<option value="'+m+'"'+(H===m?" selected":"")+(off?" disabled":"")+">"+fmtH(m)+"</option>"}o+="</optgroup>"});
+    $("#rv-hs",f).innerHTML='<select id="rv-hsel" aria-label="Hora">'+o+"</select>";
   }
   function resumen(){const p=parseInt($("#rv-p",f).value,10)||0;$("#rv-res",f).textContent=[F?corto(F):"",H!==null?fmtH(H):"",p?p+(p===1?" persona":" personas"):""].filter(Boolean).join(" · ")}
   const ver=()=>{dias();horas();resumen()};
@@ -696,10 +698,10 @@ function openRes(){
     if(cerr(d)){F="";cm.innerHTML="<b>Sold out</b> · El "+esc(bonito(d))+" ya tenemos todas las reservas completas. Elige otro día, con gusto te esperamos.";cm.hidden=false;pintar();ver();return}
     F=d;cm.hidden=true;cal.hidden=true;ver();irA("#rv-hl");
   };
+  f.addEventListener("change",e=>{if(e.target.id==="rv-hsel"){H=e.target.value===""?null:+e.target.value;er.textContent="";resumen()}});
   f.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     if(b.dataset.d&&b.closest("#rv-dias")){F=b.dataset.d;cm.hidden=true;cal.hidden=true;er.textContent="";ver();irA("#rv-hl");return}
     if(b.dataset.otra){cal.hidden=!cal.hidden;if(cal.hidden)cm.hidden=true;else{if(F)vm=dt(F);vm.setDate(1);pintar()}return}
-    if(b.dataset.h){H=+b.dataset.h;er.textContent="";ver();return}
     if(b.dataset.s){const i=$("#rv-p",f);i.value=Math.min(160,Math.max(1,(parseInt(i.value,10)||1)+Number(b.dataset.s)));er.textContent="";resumen();return}
     if(b.dataset.t){const c=$("#rv-c",f);if(!c.value.includes(b.dataset.t))c.value=(c.value?c.value+", ":"")+b.dataset.t;return}
     if(b.id==="rv-mc"){b.hidden=true;$("#rv-cb",f).hidden=false;irA("#rv-cb")}
