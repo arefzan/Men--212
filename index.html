@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>/* QR del restaurante -> Menú Navideño (quitar este bloque y la redirección de vercel.json después de las fiestas) */try{if(new URLSearchParams(location.search).get("o")==="qr"&&location.pathname==="/"){location.replace("/navidad")}}catch(e){}</script>
+<script>/* QR del restaurante -> Menú Navideño solo del 24 dic 6:00 pm al 25 dic 5:00 am (hora de Venezuela). Después vuelve solo a la carta normal. Quitar este bloque cuando ya no haga falta. */try{var n=Date.now();if(new URLSearchParams(location.search).get("o")==="qr"&&location.pathname==="/"&&n>=Date.UTC(2026,11,24,22,0,0)&&n<Date.UTC(2026,11,25,9,0,0)){location.replace("/navidad")}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Menú 212 Lechería</title>
 <meta name="description" content="Carta de 212 Lechería: comida, sushi, bebidas y postres.">
